@@ -62,14 +62,14 @@ namespace Blash
 
                 MTools.AddSubItem(item, LIST_EARNDATE, dr.Value<DateTime>("earndate", DateTime.MinValue).ToString("MM/dd/yy"));
                 MBlash.SetItemEarnDateColor(item, dr);
-                MTools.AddSubItem(item, LIST_DAYTREND, dr.Value<float>("currenttrend01d", 0f).ToString("0"));
-                MTools.AddSubItem(item, LIST_HOURTREND, dr.Value<float>("currenttrend60m", 0f).ToString("0"));
-                MTools.AddSubItem(item, LIST_AO, dr.Value<float>("recommend", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, LIST_TARGET, dr.Value<float>("target", 0f).ToString("0"));
-                MTools.AddSubItem(item, LIST_PRICE, dr.Value<float>("close", 0f).ToString("0.00"));
-                MTools.AddSubItem(item, LIST_CHANGE, MTools.FmtSignedNum(dr.Value<float>("change", 0f), "0.0"));
+                MTools.AddSubItem(item, LIST_DAYTREND, dr.GetFloat("currenttrend01d").ToString("0"));
+                MTools.AddSubItem(item, LIST_HOURTREND, dr.GetFloat("currenttrend60m").ToString("0"));
+                MTools.AddSubItem(item, LIST_AO, dr.GetFloat("recommend").ToString("0.0"));
+                MTools.AddSubItem(item, LIST_TARGET, dr.GetFloat("target").ToString("0"));
+                MTools.AddSubItem(item, LIST_PRICE, dr.GetFloat("close").ToString("0.00"));
+                MTools.AddSubItem(item, LIST_CHANGE, dr.GetFloat("change").SignedFormat("0.0"));
                 MTools.AddSubItem(item, LIST_MSN, dr.GetString("msn_ratings"));
-                MTools.AddSubItem(item, LISt_SCOUTER, dr.Value<float>("msn_rating", 0f).ToString("0"));
+                MTools.AddSubItem(item, LISt_SCOUTER, dr.GetFloat("msn_rating").ToString("0"));
                 MTools.AddSubItem(item, LIST_TS, dr.IsNull("ts_rating") ? "" : dr.GetString("ts_rating"));
 
                 var exDate = dr.Value<DateTime>("exdividend_date", DateTime.MinValue);
@@ -78,7 +78,7 @@ namespace Blash
                 int trackAction = dr.IsNull("trackaction") ? 0 : dr.GetInt("trackaction");
                 MTools.AddSubItem(item, LIST_ACTION, trackAction == 1 ? "Buy" : trackAction == 2 ? "Sell" : "");
 
-                MTools.AddSubItem(item, LIST_STRIKE, MTools.FmtQuote(dr.Value<decimal>("trackprice", 0m)));
+                MTools.AddSubItem(item, LIST_STRIKE, dr.Value<decimal>("trackprice", 0m).QuoteFormat());
                 MTools.AddSubItem(item, LIST_DATE, dr.Value<DateTime>("trackdate", DateTime.MinValue).ToString("MM/dd/yy"));
 
                 items[i++] = item;
@@ -173,7 +173,7 @@ namespace Blash
 
         private void cboPriceLevels_SelectedIndexChanged(object sender, EventArgs e)
         {
-            txtStrikePrice.Text = MTools.FmtQuote((decimal)MBlash.ParsePriceLevelNumber(cboPriceLevels.Text));
+            txtStrikePrice.Text = ((decimal)MBlash.ParsePriceLevelNumber(cboPriceLevels.Text)).QuoteFormat();
         }
     }
 }

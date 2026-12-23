@@ -8,7 +8,7 @@ namespace Blash
 {
     static class MBlash
     {
-        public static System.Threading.Mutex g_Mutex;
+        //public static System.Threading.Mutex g_Mutex;
 
         public static SharedLog g_Log;
         public static EMail g_Mail;
@@ -105,6 +105,99 @@ namespace Blash
         public const short WATCH_BUY = 1;
         public const short WATCH_SELL = 2;
 
+
+
+        [MTAThread()]
+        public static void MainEntry(string iniPath)
+        {
+
+#if false
+            if (!string.IsNullOrEmpty(iniPath))
+            {
+                var ini = new WinINI { FilePath = iniPath };
+                if (ini.GetString("System", "StartAsServer") == "Yes")
+                {
+                    g_Mutex = new Mutex(false, "BLASH_SERVER_MUTEX");
+                    if (!g_Mutex.WaitOne(0, false))
+                    {
+                        g_Mutex.Close();
+                        throw new ApplicationException("Server is running");
+                    }
+                }
+            }
+#endif
+
+            RegistryKey? regKey = null;
+            if (string.IsNullOrEmpty(iniPath))
+            {
+                regKey = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Blash", false);
+                if (regKey == null)
+                    throw new InvalidOperationException("No Blash configuration file was defined");
+                iniPath = (string)regKey.GetValue("IniFile", string.Empty);
+            }
+            if (string.IsNullOrEmpty(iniPath) || !File.Exists(iniPath))
+            {
+                throw new FileNotFoundException("Can't find config file.");
+            }
+
+            g_Config = new WinINI { FilePath = iniPath };
+
+            SecurityXML.SetFilePath(g_Config.GetString("DATA", "SecurityXML"));
+
+            if (regKey != null)
+            {
+                RegistryKey? mailKey = regKey.OpenSubKey("Mail", false);
+                if (mailKey != null)
+                {
+                    g_Mail = new EMail();
+                    g_Mail.Recipients = g_Config.GetValue<string>("System", "Recipients", "");
+                    g_Mail.FromEmail = (string)mailKey.GetValue("Email", string.Empty);
+                    g_Mail.SetSMTP(
+                        (string)mailKey.GetValue("ServerName", string.Empty),
+                        (int)mailKey.GetValue("ServerPort", 587),
+                        (string)mailKey.GetValue("UserName", string.Empty),
+                        (string)mailKey.GetValue("Cookie", string.Empty));
+                }
+            }
+
+            OpenLog();
+            MasterDB.Connect();
+
+            g_IntraFilePath = g_Config.GetString("Data", "IntraDay");
+            if (!Directory.Exists(g_IntraFilePath))
+                Directory.CreateDirectory(g_IntraFilePath);
+
+            Markets.Initialize();
+            Calendar = Markets.GetCalendar("USA");
+            DataSites.Init();
+
+            var lastDate = Calendar.MaxHistoryDate();
+            MasterDB.DownloadThreshold = int.Parse(g_Config.GetString("Data", "DownloadThreshold"));
+            MasterDB.SetDownloadDate(lastDate);
+
+            if (Calendar.IsRegularTradingHour)
+            {
+                DpInteractiveBroker dp = (DpInteractiveBroker)DataSites.GetDataProvider(DataSite.IntractiveBroker);
+                dp.Connect();
+            }
+            DataSites.GetDataProvider(DataSite.Yahoo).Connect();
+
+            g_SplitTable = new SplitTable();
+            g_DataJetDb = new DataJetDB();
+            DataJetDB.Init(
+                g_Config.GetString("Data", "DataPath"),
+                g_Config.GetString("Data", "SecurityIntra"),
+                g_Config.GetString("Data", "SecurityDaily"),
+                g_Config.GetString("Data", "SecurityArchive"));
+
+            try { g_ChartInterval = int.Parse(g_Config.GetString("System", "DefaultChartInterval")); } catch { }
+            try { g_RadarInterval = int.Parse(g_Config.GetString("System", "DefaultRadarInterval")); } catch { }
+
+            g_AlertMan = new AlertMan();
+            PriceLevels.InitWeightMap(false);
+            SecurityCache.LoadSyncList(g_Config.GetString("Data", "AutoSyncList"));
+        }
+
         public static Blash.Streamer ActiveStreamer()
         {
             DpInteractiveBroker ib = (DpInteractiveBroker)DataSites.GetDataProvider(DataSite.IntractiveBroker);
@@ -123,32 +216,32 @@ namespace Blash
                 : MasterDB.GetSecurityProps(issueInfo.ToString());
 
             string divYield, divDate;
-            if ((DateTime)MTools.GetItemValue(dr["exdividend_date"]) < DateTime.Now.AddDays(-200))
+            if (dr.GetDate("exdividend_date") < DateTime.Now.AddDays(-200))
             {
                 divYield = "N/A";
                 divDate = "N/A";
             }
             else
             {
-                float num = (float)MTools.GetItemValue(dr["forward_dividend"], 0);
+                float num = dr.GetFloat("forward_dividend");
                 divYield = num == 0f ? "N/A" : $"{100f * num / (float)dr["close"]:0.0}%";
-                divDate = (string)MTools.FmtData(dr["exdividend_date"], "MM/dd/yyyy");
+                divDate = dr.GetDate("exdividend_date").Format();
             }
 
-            string earnDate = (string)MTools.FmtData(dr["earndate"], "MM/dd/yyyy");
-            string lastPrice = MTools.FmtQuote((decimal)MTools.GetItemValue(dr["close"], 0));
+            string earnDate = dr.GetDate("earndate").Format();
+            string lastPrice = dr.GetDecimal("close").QuoteFormat();
             string sector = dr.GetString("sector");
             string industry = dr.GetString("industry");
-            string longTrend = $"{MTools.GetItemValue(dr["currenttrend20d"], 0)}{MTools.GetItemValue(dr["currenttrend05d"], 0)}";
-            string dayTrend = $"{MTools.GetItemValue(dr["currenttrend01d"], 0)}";
-            string level01 = (string)MTools.FmtData(dr["level01"], "0.0");
-            string level05 = (string)MTools.FmtData(dr["level05"], "0.0");
-            string barSize = (string)MTools.FmtData(dr["barsize01d"], "0.0%");
-            string analyst = $"{MTools.GetItemValue(dr["recommend"], 0)}";
-            string target = (string)MTools.FmtData(dr["target"], "0.0");
-            string lowTarget = MTools.FmtQuote((decimal)MTools.GetItemValue(dr["low_target"], 0));
-            string highTarget = MTools.FmtQuote((decimal)MTools.GetItemValue(dr["high_target"], 0));
-            string trailingPe = (string)MTools.FmtData(dr["trailing_pe"], "0");
+            string longTrend = $"{dr.GetInt("currenttrend20d")}{dr.GetInt("currenttrend05d")}";
+            string dayTrend = $"{dr.GetInt("currenttrend01d")}";
+            string level01 = dr.GetFloat("level01").ToString("0.0");
+            string level05 = dr.GetFloat("level05").ToString("0.0");
+            string barSize = dr.GetFloat("barsize01d").ToString("0.0%");
+            string analyst = $"{dr.GetInt("recommend")}";
+            string target = dr.GetFloat("target").ToString("0.0");
+            string lowTarget = dr.GetDecimal("low_target").QuoteFormat();
+            string highTarget = dr.GetDecimal("high_target").QuoteFormat();
+            string trailingPe = dr.GetInt("trailing_pe").ToString("0");
 
             string retVal =
                 $"Earn Date:\t{earnDate}\n" +
@@ -168,7 +261,7 @@ namespace Blash
                 $"PE (Trailing):\t{trailingPe}";
 
             title = dr.GetString("stock");
-            title += " " + MTools.FmtSignedNum(dr.Value<float>("change", 0), "0.0") + "%";
+            title += $" {dr.GetFloat("change").SignedFormat("0.0")} % ";
 
             return retVal;
         }
@@ -292,7 +385,7 @@ namespace Blash
 
         private static void _addVal(SortedList<string, string> sl, FibLevel fib, float lb, float ub, string prefix)
         {
-            string key = MTools.FmtQuote((decimal)Fibonacci.GetValueAtLevel(fib, lb, ub)).PadLeft(6, ' ');
+            string key = ((decimal)Fibonacci.GetValueAtLevel(fib, lb, ub)).QuoteFormat().PadLeft(6, ' ');
             string val = $"{prefix} {Fibonacci.Level(fib):0.0%}:{key}";
 
             const float gap = 0.005f;
@@ -304,7 +397,7 @@ namespace Blash
                 {
                     string itemVal = sl[itemKey];
                     sl.Remove(itemKey);
-                    key = MTools.FmtQuote((decimal.Parse(key) + decimal.Parse(itemKey)) / 2).PadLeft(6, ' ');
+                    key = ((decimal.Parse(key) + decimal.Parse(itemKey)) / 2).QuoteFormat().PadLeft(6, ' ');
                     sl.Add(key, $"{itemVal},{val}");
                     return;
                 }
@@ -407,92 +500,6 @@ namespace Blash
             }
         }
 
-        [MTAThread()]
-        public static void MainEntry(string iniPath, ref bool canceled)
-        {
-            if (!string.IsNullOrEmpty(iniPath))
-            {
-                var ini = new WinINI { FilePath = iniPath };
-                if (ini.GetString("System", "StartAsServer") == "Yes")
-                {
-                    g_Mutex = new System.Threading.Mutex(false, "BLASH_SERVER_MUTEX");
-                    if (!g_Mutex.WaitOne(0, false))
-                    {
-                        g_Mutex.Close();
-                        g_Mutex = null;
-                        canceled = true;
-                        MessageBox.Show("Server is running");
-                        return;
-                    }
-                }
-            }
-
-            var regKey = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Blash", false);
-            string keyValue = string.IsNullOrEmpty(iniPath)
-                ? (string)regKey.GetValue("IniFile", string.Empty)
-                : iniPath;
-
-            if (string.IsNullOrEmpty(keyValue) || !File.Exists(keyValue))
-            {
-                MessageBox.Show("Can't find config file.");
-                return;
-            }
-
-            g_Config = new WinINI { FilePath = keyValue };
-
-            SecurityXML.SetFilePath(g_Config.GetString("DATA", "SecurityXML"));
-
-            keyValue = g_Config.GetValue<string>("System", "Recipients", "");
-            if (!string.IsNullOrEmpty(keyValue))
-            {
-                g_Mail = new EMail();
-                g_Mail.Recipients = keyValue;
-                var mailKey = regKey.OpenSubKey("Mail", false);
-                g_Mail.FromEmail = (string)mailKey.GetValue("Email", string.Empty);
-                g_Mail.SetSMTP(
-                    (string)mailKey.GetValue("ServerName"),
-                    (int)mailKey.GetValue("ServerPort"),
-                    (string)mailKey.GetValue("UserName"),
-                    (string)mailKey.GetValue("Cookie", ""));
-            }
-
-            OpenLog();
-            MasterDB.Connect();
-
-            g_IntraFilePath = g_Config.GetString("Data", "IntraDay");
-            if (!Directory.Exists(g_IntraFilePath))
-                Directory.CreateDirectory(g_IntraFilePath);
-
-            Markets.Initialize();
-            Calendar = Markets.GetCalendar("USA");
-            DataSites.Init();
-
-            var lastDate = Calendar.MaxHistoryDate();
-            MasterDB.DownloadThreshold = int.Parse(g_Config.GetString("Data", "DownloadThreshold"));
-            MasterDB.SetDownloadDate(lastDate);
-
-            if (Calendar.IsRegularTradingHour)
-            {
-                DpInteractiveBroker dp = (DpInteractiveBroker)DataSites.GetDataProvider(DataSite.IntractiveBroker);
-                dp.Connect();
-            }
-            DataSites.GetDataProvider(DataSite.Yahoo).Connect();
-
-            g_SplitTable = new SplitTable();
-            g_DataJetDb = new DataJetDB();
-            DataJetDB.Init(
-                g_Config.GetString("Data", "DataPath"),
-                g_Config.GetString("Data", "SecurityIntra"),
-                g_Config.GetString("Data", "SecurityDaily"),
-                g_Config.GetString("Data", "SecurityArchive"));
-
-            try { g_ChartInterval = int.Parse(g_Config.GetString("System", "DefaultChartInterval")); } catch { }
-            try { g_RadarInterval = int.Parse(g_Config.GetString("System", "DefaultRadarInterval")); } catch { }
-
-            g_AlertMan = new AlertMan();
-            PriceLevels.InitWeightMap(false);
-            SecurityCache.LoadSyncList(g_Config.GetString("Data", "AutoSyncList"));
-        }
 
         public static void OpenWindow(Form f, object parentWin)
         {
@@ -724,7 +731,7 @@ namespace Blash
         public static void SetItemEarnDateColor(ListViewItem item, DataRow row)
         {
             Color bcolor = default, fcolor = default;
-            if (_getEarnDateColor((DateTime)MTools.GetItemValue(row["earndate"], Calendar.MinDate), ref fcolor, ref bcolor))
+            if (_getEarnDateColor(row.GetDate("earndate"), ref fcolor, ref bcolor))
             {
                 item.BackColor = bcolor;
                 item.ForeColor = fcolor;
@@ -779,7 +786,7 @@ namespace Blash
         public static SortedList<float, PriceLevel> GetSecurityPriceLevels(DataRow dr, float percent = 0.005f, int factor = -1)
         {
             var pls = new PriceLevels();
-            if (dr["lb20"] is DBNull || dr["ub20"] is DBNull || (decimal)dr["ub20"] <= (decimal)dr["lb20"])
+            if (dr["lb20"] is DBNull || dr["ub20"] is DBNull || dr.GetFloat("ub20") <= dr.GetFloat("lb20"))
             {
                 pls.NumRange = 2;
                 pls.SetLevel(0, TimeFrame.Week, (float)dr["lb05"], (float)dr["ub05"]);
@@ -919,8 +926,9 @@ namespace Blash
         public static object GetStockProperty(string stock, string propKey, object defVal)
         {
             DataRow dr = MasterDB.GetSecurityProps(stock);
-            if (dr is null) return defVal;
-            return MTools.GetItemValue(dr[propKey], defVal);
+            if (dr is null || dr[propKey] == DBNull.Value) return defVal;
+
+            return dr[propKey];
         }
     }
 }

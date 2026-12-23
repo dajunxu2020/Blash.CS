@@ -17,7 +17,7 @@ namespace WPSNET.Common
             {
                 try
                 {
-                   
+
                     int val = Convert.ToInt32(row[columnName]);
                     retVal = (T)Enum.ToObject(typeof(T), val);
                 }
@@ -61,6 +61,36 @@ namespace WPSNET.Common
             if (row == null) return false;
             bool val = Convert.ToBoolean(row[columnName]);
             return val;
+        }
+
+        public static decimal GetDecimal(this DataRow row, string columnName)
+        {
+            if (row == null || row[columnName] == DBNull.Value) return 0;
+            return Convert.ToDecimal(row[columnName]);
+        }
+
+        public static float GetFloat(this DataRow row, string columnName)
+        {
+            if (row == null || row[columnName] == DBNull.Value) return 0;
+            return Convert.ToSingle(row[columnName]);
+        }
+
+        public static double GetDouble(this DataRow row, string columnName)
+        {
+            if (row == null || row[columnName] == DBNull.Value) return 0;
+            return Convert.ToDouble(row[columnName]);
+        }
+
+        public static DateTime GetDate(this DataRow row, string columnName)
+        {
+            if (row == null || row[columnName] == DBNull.Value) return default(DateTime);
+            return Convert.ToDateTime(row[columnName]);
+        }
+
+        public static DateTime GetTime(this DataRow row, string columnName)
+        {
+            if (row == null || row[columnName] == DBNull.Value) return DateTime.Now;
+            return Convert.ToDateTime(row[columnName]);
         }
     }
 }

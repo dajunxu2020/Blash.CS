@@ -1,4 +1,5 @@
 using Stock;
+using System.Diagnostics;
 
 namespace Blash
 {
@@ -27,8 +28,15 @@ namespace Blash
 
         public override int get_BatchSize(bool Intraday) => Intraday_Batchsize;
 
+
+
         public override bool Connect()
         {
+            bool isRunning = Process.GetProcessesByName("tws").Length > 0  // Trader Workstation
+              || Process.GetProcessesByName("ibgateway").Length > 0;  // IB Gateway
+            if (!isRunning) return false;
+             
+
             if (_IBClient.IsConected()) return true;
 
             _IBClient.Connect(_host, _port, _clientID);

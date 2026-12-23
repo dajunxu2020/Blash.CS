@@ -481,3 +481,5 @@ MigrationBackup/
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
 >>>>>>> 2711d506ace216623e50df867c6703872426dd84
+/Common.WPSNet/FileSystem.cs
+/Common.WPSNet/CachedList.cs

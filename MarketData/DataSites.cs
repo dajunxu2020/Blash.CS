@@ -306,7 +306,7 @@ namespace Blash
                 if (Quotes.Statistics.MaxQuote > (float)MBlash.SMALLDB_MAX)
                 {
                     string daytype = Intraday ? "intraday" : "daily";
-                    MBlash.g_Log.WriteMsg($"{Symbol}: The max {daytype} quote {Quotes.Statistics.MaxQuote} exceeds small database limit ({MTools.FmtDate(Quotes[0].T)})");
+                    MBlash.g_Log.WriteMsg($"{Symbol}: The max {daytype} quote {Quotes.Statistics.MaxQuote} exceeds small database limit ({Quotes[0].T.Format()})");
                     return 0;
                 }
             }

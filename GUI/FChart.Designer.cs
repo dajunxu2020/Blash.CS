@@ -23,7 +23,6 @@ namespace Blash
             // functionality of automatically
             // loading and showing an MDI
             // child's parent.
-            _initControls();
             // Me.Visible = True
             // Me.MdiParent = Blash.mdiBLASH
             // Blash.mdiBLASH.Show

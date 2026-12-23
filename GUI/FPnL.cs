@@ -198,19 +198,19 @@ namespace Blash
                 totalGain += gain;
                 totalMTM += unrealized;
 
-                MTools.AddSubItem(item, POS_BASIS, MTools.FmtQuote((decimal)basis));
-                MTools.AddSubItem(item, POS_PRICE, MTools.FmtQuote((decimal)price));
-                MTools.AddSubItem(item, POS_VALUE, MTools.FmtQuote((decimal)(price * shares)));
-                MTools.AddSubItem(item, POS_RAMOUNT, MTools.FmtQuote((decimal)dr.Value<float>("realized_total", 0f)));
+                MTools.AddSubItem(item, POS_BASIS,   ((decimal)basis).QuoteFormat());
+                MTools.AddSubItem(item, POS_PRICE,   ((decimal)price).QuoteFormat());
+                MTools.AddSubItem(item, POS_VALUE,   ((decimal)(price * shares)).QuoteFormat());
+                MTools.AddSubItem(item, POS_RAMOUNT, ((decimal)dr.Value<float>("realized_total", 0f)).QuoteFormat());
 
                 totalValue += Math.Abs(price * shares);
 
-                MTools.AddSubItem(item, POS_REALIZED, MTools.FmtQuote((decimal)pnl));
-                MTools.AddSubItem(item, POS_MTM, MTools.FmtQuote((decimal)unrealized));
-                MTools.AddSubItem(item, POS_FEES, MTools.FmtQuote((decimal)fees));
-                MTools.AddSubItem(item, POS_DIVIDEND, MTools.FmtQuote((decimal)dividend));
-                MTools.AddSubItem(item, POS_GAIN, MTools.FmtQuote((decimal)gain));
-                MTools.AddSubItem(item, POS_PERFORM, MTools.FmtSignedNum(perform, "0.0"));
+                MTools.AddSubItem(item, POS_REALIZED, ((decimal)pnl).QuoteFormat());
+                MTools.AddSubItem(item, POS_MTM,      ((decimal)unrealized).QuoteFormat());
+                MTools.AddSubItem(item, POS_FEES,     ((decimal)fees).QuoteFormat());
+                MTools.AddSubItem(item, POS_DIVIDEND, ((decimal)dividend).QuoteFormat());
+                MTools.AddSubItem(item, POS_GAIN,     ((decimal)gain).QuoteFormat());
+                MTools.AddSubItem(item, POS_PERFORM, perform.SignedFormat("0.0"));
                 MBlash.SetItemEarnDateColor(item, dr);
                 items[i] = item;
                 i += 1;
@@ -218,7 +218,7 @@ namespace Blash
 
             lvxPositions.Items.AddRange(items);
 
-            txtValue.Text = MTools.FmtQuote((decimal)totalValue);
+            txtValue.Text = ((decimal)totalValue).QuoteFormat();
             txtCount.Text = lvxPositions.Items.Count.ToString();
             int numDays = (int)(drPositions.EndDate - drPositions.BegDate).TotalDays;
             if (numDays >= 0)
@@ -245,7 +245,7 @@ namespace Blash
                 box.ForeColor = Color.FromKnownColor(KnownColor.WindowText);
                 box.BackColor = Color.FromKnownColor(KnownColor.Window);
             }
-            box.Text = MTools.FmtQuote((decimal)gain);
+            box.Text = ((decimal)gain).QuoteFormat();
         }
 
         private void _setupTransactions(int positionId)
@@ -289,9 +289,9 @@ namespace Blash
                 MTools.AddSubItem(Item, TRANS_NAME, dr.GetString("symbol"));
                 MTools.AddSubItem(Item, TRANS_ACTION, dr.GetString("action"));
                 MTools.AddSubItem(Item, TRANS_SHARES, dr.GetInt("shares").ToString());
-                MTools.AddSubItem(Item, TRANS_PRICE, MTools.FmtQuote(dr.Value<decimal>("price", 0m)));
-                MTools.AddSubItem(Item, TRANS_FEES, MTools.FmtQuote(dr.Value<decimal>("fee", 0m)));
-                MTools.AddSubItem(Item, TRANS_AMOUNT, MTools.FmtQuote(dr.Value<decimal>("amount", 0m)));
+                MTools.AddSubItem(Item, TRANS_PRICE,  dr.Value<decimal>("price", 0m).QuoteFormat());
+                MTools.AddSubItem(Item, TRANS_FEES,   dr.Value<decimal>("fee", 0m).QuoteFormat());
+                MTools.AddSubItem(Item, TRANS_AMOUNT, dr.Value<decimal>("amount", 0m).QuoteFormat());
                 Items[I] = Item;
                 I += 1;
             }

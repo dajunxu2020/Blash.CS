@@ -156,7 +156,7 @@ namespace WPSNET.UI
     }
 
     //FlexColumn
-    public class FlexColumn
+    public class ListviewGrid
     {
 
         [DllImport("user32.dll")]
@@ -177,7 +177,7 @@ namespace WPSNET.UI
         private int _selectedID = 0;
         public int SelectedID => _selectedID;
 
-        public FlexColumn(ListView listView, bool defaultResizeable, ColumnSortingStyle style = ColumnSortingStyle.None)
+        public ListviewGrid(ListView listView, bool defaultResizeable, ColumnSortingStyle style = ColumnSortingStyle.None)
         {
             _listview = listView;
             //_resizeable = Enumerable.Repeat(defaultResizeable, _listview.Columns.Count).ToList();

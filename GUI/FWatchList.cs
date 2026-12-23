@@ -116,7 +116,7 @@ namespace Blash
                 MTools.AddSubItem(item, ITEM_BROKERS, brokers == 0 ? "" : brokers.ToString());
 
                 MTools.AddSubItem(item, ITEM_TARGET, row.Value<float>("target", 0f).ToString("0"));
-                MTools.AddSubItem(item, ITEM_PRICE, MTools.FmtQuote(row.Value<decimal>("close", 0m)));
+                MTools.AddSubItem(item, ITEM_PRICE, row.Value<decimal>("close", 0m).QuoteFormat());
                 MTools.AddSubItem(item, ITEM_MSN, row.GetString("msn_ratings"));
                 MTools.AddSubItem(item, ITEM_SCOUTER, row.Value<float>("msn_rating", 0f).ToString("0"));
                 MTools.AddSubItem(item, ITEM_TSRATING, row.IsNull("ts_rating") ? "" : row.GetString("ts_rating"));
@@ -144,14 +144,14 @@ namespace Blash
                     MTools.AddSubItem(item, ITEM_EXDIVDATE, exDate.ToString("MM/dd/yy"));
                 }
 
-                MTools.AddSubItem(item, ITEM_LEVEL01, row.Value<float>("level01", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, ITEM_LEVEL05, row.Value<float>("level05", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, ITEM_LEVEL20, row.Value<float>("level20", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, ITEM_RT250, row.Value<float>("return250", 0f).ToString("0"));
-                MTools.AddSubItem(item, ITEM_RT100, row.Value<float>("return100", 0f).ToString("0"));
-                MTools.AddSubItem(item, ITEM_RT20, row.Value<float>("return20", 0f).ToString("0"));
-                MTools.AddSubItem(item, ITEM_RT05, row.Value<float>("return05", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, ITEM_CHANGE, MTools.FmtSignedNum(row.Value<float>("change", 0f), "0.0"));
+                MTools.AddSubItem(item, ITEM_LEVEL01, row.GetFloat("level01").ToString("0.0"));
+                MTools.AddSubItem(item, ITEM_LEVEL05, row.GetFloat("level05").ToString("0.0"));
+                MTools.AddSubItem(item, ITEM_LEVEL20, row.GetFloat("level20").ToString("0.0"));
+                MTools.AddSubItem(item, ITEM_RT250, row.GetFloat("return250").ToString("0"));
+                MTools.AddSubItem(item, ITEM_RT100, row.GetFloat("return100").ToString("0"));
+                MTools.AddSubItem(item, ITEM_RT20, row.GetFloat("return20").ToString("0"));
+                MTools.AddSubItem(item, ITEM_RT05, row.GetFloat("return05").ToString("0.0"));
+                MTools.AddSubItem(item, ITEM_CHANGE, row.GetFloat("change").SignedFormat("0.0"));
 
                 MBlash.SetItemEarnDateColor(item, row);
                 items[i] = item;

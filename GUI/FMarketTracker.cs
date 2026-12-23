@@ -59,10 +59,10 @@ namespace Blash
                 // AddSubItem(ViewItem, TRACK_15M, Trend15m)
                 MTools.AddSubItem(ViewItem, TRACK_10M, Trend10m.ToString());
                 MTools.AddSubItem(ViewItem, TRACK_05M, Trend05m.ToString());
-                MTools.AddSubItem(ViewItem, TRACK_GAIN, MTools.FmtSignedNum(Gain, "0.0%"));
+                MTools.AddSubItem(ViewItem, TRACK_GAIN, Gain.SignedFormat("0.0%"));
                 MTools.AddSubItem(ViewItem, TRACK_HIT, Hit.ToString());
-                MTools.AddSubItem(ViewItem, TRACK_LAST, MTools.FmtQuote((decimal)Price));
-                MTools.AddSubItem(ViewItem, TRACK_CHANGE, MTools.FmtSignedNum(Change, "0.0%"));
+                MTools.AddSubItem(ViewItem, TRACK_LAST, ((decimal)Price).QuoteFormat());
+                MTools.AddSubItem(ViewItem, TRACK_CHANGE, Change.SignedFormat("0.0%"));
             }
 
             public void Update(TradingSystem Ts, int DailyMomentumTraceBack, int IntraMomentumTraceBack)
@@ -310,8 +310,8 @@ namespace Blash
             {
                 return !cmdInit.Enabled;
             }
-        } 
-         
+        }
+
         #endregion
 
         #region Chart Management

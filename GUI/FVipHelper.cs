@@ -120,8 +120,8 @@ namespace Blash
                     MTools.AddSubItem(item, 1, dr.GetString("fund_name"));
                     MTools.AddSubItem(item, 2, dr.GetString("activity_name"));
                     MTools.AddSubItem(item, 3, _fmtUnits(dr.Value<float>("units_t", 0f)));
-                    MTools.AddSubItem(item, 4, MTools.FmtQuote(dr.Value<decimal>("price_t", 0m)));
-                    MTools.AddSubItem(item, 5, MTools.FmtQuote(dr.Value<decimal>("amount_t", 0m)));
+                    MTools.AddSubItem(item, 4, dr.Value<decimal>("price_t", 0m).QuoteFormat());
+                    MTools.AddSubItem(item, 5, dr.Value<decimal>("amount_t", 0m).QuoteFormat());
                     MTools.AddSubItem(item, 6, _fmtUnits(heldUnits));
 
                     if (heldUnits > 0)
@@ -137,12 +137,12 @@ namespace Blash
                 }
             }
 
-            txtCost.Text = MTools.FmtQuote((decimal)cost);
-            txtPrice.Text = units > 0f ? MTools.FmtQuote((decimal)(cost / units)) : "";
+            txtCost.Text  = ((decimal)cost).QuoteFormat();
+            txtPrice.Text = units > 0f ? ((decimal)(cost / units)).QuoteFormat() : "";
 
             if (matureUnits > 0f)
             {
-                txtMature.Text = MTools.FmtQuote((decimal)(matureUnits * cost / units));
+                txtMature.Text = ((decimal)(matureUnits * cost / units)).QuoteFormat();
                 txtMature.BackColor = matureColor;
             }
             else

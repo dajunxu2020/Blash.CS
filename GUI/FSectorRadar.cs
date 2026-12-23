@@ -164,7 +164,7 @@ namespace Blash
 
                 MTools.AddSubItem(item, SECURITY_GROWTH, dr.Value<float>("earnings_growth", 0f) == 0f ? "" : $"{dr.Value<float>("earnings_growth", 0f):0.0}");
                 MTools.AddSubItem(item, SECURITY_PEG, dr.Value<float>("peg_ratio", 0f) == 0f ? "" : $"{dr.Value<float>("peg_ratio", 0f):0.0}");
-                MTools.AddSubItem(item, SECURITY_PRICE, MTools.FmtQuote((decimal)close));
+                MTools.AddSubItem(item, SECURITY_PRICE, ((decimal)close).QuoteFormat());
                 MTools.AddSubItem(item, SECURITY_TRACK, dr.GetInt("tracktype") == 0 ? "" : "Y");
                 float change = dr.Value<float>("change", 0f);
                 MTools.AddSubItem(item, SECURITY_CHANGE, change == 0f ? "" : (change > 0f ? $"+{change:0.0}" : $"{change:0.0}"));
@@ -223,7 +223,7 @@ namespace Blash
                     var quote = dp.GetLastQuote(item.Text);
                     if (quote is not null)
                     {
-                        MTools.AddSubItem(item, SECURITY_PRICE, MTools.FmtQuote((decimal)quote.C));
+                        MTools.AddSubItem(item, SECURITY_PRICE, ((decimal)quote.C).QuoteFormat());
                         MTools.AddSubItem(item, SECURITY_CHANGE, $"{(float)quote.X / (quote.C - (float)quote.X):0.0%}");
                     }
                     item.EnsureVisible();

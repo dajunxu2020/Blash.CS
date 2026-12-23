@@ -40,11 +40,11 @@ namespace Blash
 
         private void _SetQuote(SingleQuote Quote)
         {
-            txtOpen.Text = MTools.FmtQuote((decimal)Quote.O);
-            txtHigh.Text = MTools.FmtQuote((decimal)Quote.H);
-            txtLow.Text = MTools.FmtQuote((decimal)Quote.L);
-            txtLast.Text = MTools.FmtQuote((decimal)Quote.C);
-            txtWap.Text = MTools.FmtQuote((decimal)Quote.GetW());
+            txtOpen.Text = ((decimal)Quote.O).QuoteFormat();
+            txtHigh.Text = ((decimal)Quote.H).QuoteFormat();
+            txtLow.Text  = ((decimal)Quote.L).QuoteFormat();
+            txtLast.Text = ((decimal)Quote.C).QuoteFormat();
+            txtWap.Text  = ((decimal)Quote.GetW()).QuoteFormat();
             txtVol.Text = Quote.V.ToString();
         }
 
@@ -91,10 +91,10 @@ namespace Blash
         private void cmdApplyRatio_Click(object eventSender, EventArgs eventArgs)
         {
             float ratio = _getNum(txtTop.Text) / _getNum(txtBot.Text);
-            txtOpen.Text = MTools.FmtQuote((decimal)(ratio * _getNum(txtOpen.Text)));
-            txtHigh.Text = MTools.FmtQuote((decimal)(ratio * _getNum(txtHigh.Text)));
-            txtLow.Text = MTools.FmtQuote((decimal)(ratio * _getNum(txtLow.Text)));
-            txtLast.Text = MTools.FmtQuote((decimal)(ratio * _getNum(txtLast.Text)));
+            txtOpen.Text = ((decimal)(ratio * _getNum(txtOpen.Text))).QuoteFormat();
+            txtHigh.Text = ((decimal)(ratio * _getNum(txtHigh.Text))).QuoteFormat();
+            txtLow.Text  = ((decimal)(ratio * _getNum(txtLow.Text))).QuoteFormat();
+            txtLast.Text = ((decimal)(ratio * _getNum(txtLast.Text))).QuoteFormat();
             txtVol.Text = chkVol.CheckState == CheckState.Checked
                 ? ((int)Math.Round(_getNum(txtVol.Text) * ratio)).ToString()
                 : ((int)Math.Round(_getNum(txtVol.Text) / ratio)).ToString();
@@ -159,11 +159,11 @@ namespace Blash
             }
             else
             {
-                txtOpen.BackColor = MTools.FmtQuote((decimal)Quote.O) == txtOpen.Text ? normal : high;
-                txtHigh.BackColor = MTools.FmtQuote((decimal)Quote.H) == txtHigh.Text ? normal : high;
-                txtLow.BackColor = MTools.FmtQuote((decimal)Quote.L) == txtLow.Text ? normal : high;
-                txtLast.BackColor = MTools.FmtQuote((decimal)Quote.C) == txtLast.Text ? normal : high;
-                txtWap.BackColor = MTools.FmtQuote((decimal)Quote.W) == txtWap.Text ? normal : high;
+                txtOpen.BackColor = ((decimal)Quote.O).QuoteFormat() == txtOpen.Text ? normal : high;
+                txtHigh.BackColor = ((decimal)Quote.H).QuoteFormat() == txtHigh.Text ? normal : high;
+                txtLow.BackColor  = ((decimal)Quote.L).QuoteFormat() == txtLow.Text  ? normal : high;
+                txtLast.BackColor = ((decimal)Quote.C).QuoteFormat() == txtLast.Text ? normal : high;
+                txtWap.BackColor  = ((decimal)Quote.W).QuoteFormat() == txtWap.Text  ? normal : high;
                 txtVol.BackColor = Quote.V.ToString() == txtVol.Text ? normal : high;
             }
         }
@@ -209,11 +209,11 @@ namespace Blash
             var Item = _LocateItem(Quote.T);
             if (Item is not null)
             {
-                Item.SubItems[ITEM_OPEN].Text = MTools.FmtQuote((decimal)Quote.O);
-                Item.SubItems[ITEM_HIGH].Text = MTools.FmtQuote((decimal)Quote.H);
-                Item.SubItems[ITEM_LOW].Text = MTools.FmtQuote((decimal)Quote.L);
-                Item.SubItems[ITEM_CLOSE].Text = MTools.FmtQuote((decimal)Quote.C);
-                Item.SubItems[ITEM_WAP].Text = MTools.FmtQuote((decimal)Quote.W);
+                Item.SubItems[ITEM_OPEN].Text  = ((decimal)Quote.O).QuoteFormat();
+                Item.SubItems[ITEM_HIGH].Text  = ((decimal)Quote.H).QuoteFormat();
+                Item.SubItems[ITEM_LOW].Text   = ((decimal)Quote.L).QuoteFormat();
+                Item.SubItems[ITEM_CLOSE].Text = ((decimal)Quote.C).QuoteFormat();
+                Item.SubItems[ITEM_WAP].Text   = ((decimal)Quote.W).QuoteFormat();
                 Item.SubItems[ITEM_VOL].Text = Quote.V.ToString();
             }
             _HighlightChange(default);
@@ -260,7 +260,7 @@ namespace Blash
             string qtype = _IntraMode ? "Intraday" : "Daily";
             lvwData.Items.Clear();
             if (m_Security is not null)
-                Text = $"{m_Security.Symbol}: Data Editor ({qtype}) {MTools.FmtDate(xdrRange.BegDate)} - {MTools.FmtDate(xdrRange.EndDate)}";
+                Text = $"{m_Security.Symbol}: Data Editor ({qtype}) {xdrRange.BegDate.Format()} - {xdrRange.EndDate.Format()}";
         }
 
         private void optDataType_CheckedChanged(object sender, EventArgs e)
@@ -396,11 +396,11 @@ namespace Blash
                     var Item = new ListViewItem(q.T.ToString(timeFmt));
                     Item.Name = "K" + lvwData.Items.Count.ToString();
                     lvwData.Items.Add(Item);
-                    MTools.AddSubItem(Item, ITEM_OPEN, MTools.FmtQuote((decimal)q.O));
-                    MTools.AddSubItem(Item, ITEM_HIGH, MTools.FmtQuote((decimal)q.H));
-                    MTools.AddSubItem(Item, ITEM_LOW, MTools.FmtQuote((decimal)q.L));
-                    MTools.AddSubItem(Item, ITEM_CLOSE, MTools.FmtQuote((decimal)q.C));
-                    MTools.AddSubItem(Item, ITEM_WAP, MTools.FmtQuote((decimal)q.W));
+                    MTools.AddSubItem(Item, ITEM_OPEN,  ((decimal)q.O).QuoteFormat());
+                    MTools.AddSubItem(Item, ITEM_HIGH,  ((decimal)q.H).QuoteFormat());
+                    MTools.AddSubItem(Item, ITEM_LOW,   ((decimal)q.L).QuoteFormat());
+                    MTools.AddSubItem(Item, ITEM_CLOSE, ((decimal)q.C).QuoteFormat());
+                    MTools.AddSubItem(Item, ITEM_WAP,   ((decimal)q.W).QuoteFormat());
                     MTools.AddSubItem(Item, ITEM_VOL, q.V.ToString());
                     totVol += q.V;
                 }
@@ -619,5 +619,10 @@ namespace Blash
         private void chkBatchVol_CheckedChanged(object sender, EventArgs e) => _setUI();
         private void nudOld_ValueChanged(object sender, EventArgs e) => _setUI();
         private void nudNew_ValueChanged(object sender, EventArgs e) => _setUI();
+
+        private void cmdRepair_Click(object sender, EventArgs e)
+        {
+            DataJetDB.RefreshLinks(m_Security.Symbol, false);
+        }
     }
 }

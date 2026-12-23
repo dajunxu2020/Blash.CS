@@ -1,7 +1,6 @@
 using Stock;
 using System.Data;
 using System.Data.OleDb;
-using System.IO;
 using WPSNET.Common;
 
 namespace Blash
@@ -11,10 +10,10 @@ namespace Blash
         private const string RO_ConnStr = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source={0};Mode=Read|Share Deny Read|Share Deny Write";
         private const string RW_ConnStr = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source={0};Mode=ReadWrite|Share Deny None";
 
-        private static string   m_DataPath;
-        private static string   m_DailyPath;
-        private static string   m_IntraPath;
-        private static string   m_ArchivePath;
+        private static string m_DataPath;
+        private static string m_DailyPath;
+        private static string m_IntraPath;
+        private static string m_ArchivePath;
         private static DateTime m_ArchiveCutoff;
 
         protected override void SetSecurityInfo(string symbol)
@@ -27,9 +26,9 @@ namespace Blash
 
         public static void Init(string dataPath, string intraPath, string dailyPath, string archivePath)
         {
-            m_DataPath    = dataPath;
-            m_IntraPath   = intraPath;
-            m_DailyPath   = dailyPath;
+            m_DataPath = dataPath;
+            m_IntraPath = intraPath;
+            m_DailyPath = dailyPath;
             m_ArchivePath = archivePath;
             string text = MBlash.g_Config.GetString("Data", "ArchiveCutoff");
             if (!DateTime.TryParse(text, out m_ArchiveCutoff))
@@ -83,7 +82,7 @@ namespace Blash
             cmd.Parameters.Add("@0", OleDbType.Integer).Value = begNum;
             cmd.Parameters.Add("@1", OleDbType.Integer).Value = endNum;
 
-            var dr     = cmd.ExecuteReader();
+            var dr = cmd.ExecuteReader();
             var quotes = new QuoteSeries();
 
             if (dr.HasRows)
@@ -110,11 +109,11 @@ namespace Blash
 
         public QuoteSeries GetTailingQuotes(Security sec, bool intraday, uint numDays)
         {
-            var cal     = sec.Market.Calendar;
+            var cal = sec.Market.Calendar;
             var endDate = cal.MaxHistoryDate();
             var begDate = cal.GetMaxDayBefore(endDate, numDays);
             if (intraday) { if (begDate < sec.IntraBeg) begDate = sec.IntraBeg; }
-            else          { if (begDate < sec.DailyBeg) begDate = sec.DailyBeg; }
+            else { if (begDate < sec.DailyBeg) begDate = sec.DailyBeg; }
             UseRawData = false;
             return GetHistoryQuotes(sec.Symbol, intraday, begDate, endDate);
         }
@@ -127,8 +126,8 @@ namespace Blash
 
         public override SingleQuote GetLastQuote(string symbol, bool useRTH = true)
         {
-            var cmd   = CreateOleDbCommand(symbol, "SELECT TOP 1 * FROM qyDaily ORDER BY [date],[time] DESC;");
-            var dr    = cmd.ExecuteReader();
+            var cmd = CreateOleDbCommand(symbol, "SELECT TOP 1 * FROM qyDaily ORDER BY [date],[time] DESC;");
+            var dr = cmd.ExecuteReader();
             var quote = default(SingleQuote);
             if (dr.HasRows)
             {
@@ -192,7 +191,7 @@ namespace Blash
             int rows = cmd.ExecuteNonQuery();
             cmd.Dispose();
             if (rows > 0)
-                MBlash.g_Log.WriteMsg($"Updated quote of {MTools.FmtDate(quote.T)} for '{symbol}'");
+                MBlash.g_Log.WriteMsg($"Updated quote of {quote.T.Format()} for '{symbol}'");
             return rows > 0;
         }
 
@@ -249,7 +248,7 @@ namespace Blash
                 cmd.Parameters.Add("@6", OleDbType.Integer).Value = MarketCalendar.DateToInt(quote.T);
                 int rows = cmd.ExecuteNonQuery();
                 if (rows > 0)
-                    MBlash.g_Log.WriteMsg($"Added quote of {MTools.FmtDate(quote.T)} for '{symbol}'");
+                    MBlash.g_Log.WriteMsg($"Added quote of {quote.T.Format()} for '{symbol}'");
                 return rows > 0;
             }
             catch { return false; }
@@ -275,26 +274,26 @@ namespace Blash
                 ? new[] { dtQuotes.Columns["dateint"], dtQuotes.Columns["timeint"] }
                 : new[] { dtQuotes.Columns["dateint"] };
 
-            var cachedDate   = default(DateTime);
+            var cachedDate = default(DateTime);
             int cachedDateInt = 0;
-            int uncommitted  = 0;
+            int uncommitted = 0;
 
             for (int i = 0; i < quotes.Count; i++)
             {
                 var quote = quotes[i];
-                var row   = dtQuotes.NewRow();
+                var row = dtQuotes.NewRow();
                 try
                 {
-                    row["open"]   = quote.O * 100;
-                    row["low"]    = quote.L * 100;
-                    row["high"]   = quote.H * 100;
-                    row["close"]  = quote.C * 100;
+                    row["open"] = quote.O * 100;
+                    row["low"] = quote.L * 100;
+                    row["high"] = quote.H * 100;
+                    row["close"] = quote.C * 100;
                     row["volume"] = quote.V;
                     if (intraday)
                     {
                         if (cachedDate != quote.T.Date)
                         {
-                            cachedDate    = quote.T.Date;
+                            cachedDate = quote.T.Date;
                             cachedDateInt = MarketCalendar.DateToInt(cachedDate);
                         }
                         row["dateint"] = cachedDateInt;
@@ -303,7 +302,7 @@ namespace Blash
                     else
                     {
                         row["dateint"] = MarketCalendar.DateToInt(quote.T);
-                        row["wap"]     = quote.GetW() * 100;
+                        row["wap"] = quote.GetW() * 100;
                     }
                     dtQuotes.Rows.Add(row);
                     uncommitted++;
@@ -336,23 +335,23 @@ namespace Blash
 
             if (committed < uncommitted)
                 MBlash.g_Log.WriteMsg(
-                    $"Error writing quotes {MTools.FmtDate(quotes.Statistics.MinTime)}-{MTools.FmtDate(quotes.Statistics.MaxTime)} to '{symbol}' database");
+                    $"Error writing quotes {quotes.Statistics.MinTime.Format()}-{quotes.Statistics.MaxTime.Format()} to '{symbol}' database");
             return committed;
         }
 
         public void UpdateVolDist(string symbol)
         {
-            var cal     = SecurityCache.Security(symbol).Market.Calendar;
+            var cal = SecurityCache.Security(symbol).Market.Calendar;
             int dateNum = cal.GetDateNum(cal.MaxHistoryDate()) - 20;
-            var cnn     = CreateOleDbConnection(symbol, false, false);
+            var cnn = CreateOleDbConnection(symbol, false, false);
 
             var cmd = new OleDbCommand(
                 "SELECT timeint, AVG(volume) AS avgvol FROM tblIntraday WHERE timeint>=570 AND timeint<=960 AND dateint>=? GROUP BY timeint;",
                 cnn);
             cmd.Parameters.Add("@0", OleDbType.Integer).Value = MarketCalendar.DateToInt(cal.NumToDate(dateNum));
 
-            var dtAvgVol  = new DataTable();
-            var da        = new OleDbDataAdapter(cmd);
+            var dtAvgVol = new DataTable();
+            var da = new OleDbDataAdapter(cmd);
             da.Fill(dtAvgVol);
 
             var dtVolDist = new DataTable();
@@ -368,13 +367,13 @@ namespace Blash
                 foreach (DataRow row in dtAvgVol.Rows)
                 {
                     var r = dtVolDist.Rows.Find(row["timeint"]);
-                    runTotal   += Convert.ToSingle(row["avgvol"]);
+                    runTotal += Convert.ToSingle(row["avgvol"]);
                     r["volume"] = row["avgvol"];
-                    r["dist"]   = runTotal / volTotal;
+                    r["dist"] = runTotal / volTotal;
                 }
                 da.UpdateCommand = new OleDbCommand("UPDATE tblVolDist SET volume=?,dist=? WHERE timeint=?;", cnn);
                 da.UpdateCommand.Parameters.Add("@0", OleDbType.Integer).SourceColumn = "volume";
-                da.UpdateCommand.Parameters.Add("@1", OleDbType.Single).SourceColumn  = "dist";
+                da.UpdateCommand.Parameters.Add("@1", OleDbType.Single).SourceColumn = "dist";
                 da.UpdateCommand.Parameters.Add("@2", OleDbType.Integer).SourceColumn = "timeint";
                 da.Update(dtVolDist);
             }
@@ -385,7 +384,7 @@ namespace Blash
 
         public void SetWap(string symbol, DateTime wapDate)
         {
-            var cal    = SecurityCache.Security(symbol).Market.Calendar;
+            var cal = SecurityCache.Security(symbol).Market.Calendar;
             int dateInt = MarketCalendar.DateToInt(cal.GetMinDayAfter(wapDate));
 
             var selectCmd = CreateOleDbCommand(symbol,
@@ -438,7 +437,7 @@ namespace Blash
 
             da.UpdateCommand = new OleDbCommand("UPDATE tblDaily SET wap=? WHERE dateint=?;", cnn);
             da.UpdateCommand.Parameters.Add("@0", OleDbType.Integer).SourceColumn = "wap";
-            da.UpdateCommand.Parameters.Add("@1", OleDbType.Single).SourceColumn  = "dateint";
+            da.UpdateCommand.Parameters.Add("@1", OleDbType.Single).SourceColumn = "dateint";
             int rowCount = da.Update(dtDaily);
             MTools.DisposeDbObject(da);
             MTools.DisposeDbObject(cnn);
@@ -463,7 +462,7 @@ namespace Blash
             {
                 begDate = sec.Market.Calendar.MinDate;
                 if (intraday) { if (begDate < sec.IntraBeg) begDate = sec.IntraBeg; }
-                else          { if (begDate < sec.DailyBeg) begDate = sec.DailyBeg; }
+                else { if (begDate < sec.DailyBeg) begDate = sec.DailyBeg; }
             }
 
             string sql = intraday
@@ -494,8 +493,8 @@ namespace Blash
                 ? "SELECT DISTINCT number, [date] FROM tblIntraday INNER JOIN tblMarketDates ON tblIntraday.dateint = tblMarketDates.dateint ORDER BY number ASC;"
                 : "SELECT number, [date] FROM tblDaily INNER JOIN tblMarketDates ON tblDaily.dateint = tblMarketDates.dateint ORDER BY number ASC;";
             var cnn = CreateOleDbConnection(symbol, false, true);
-            var dt  = new DataTable();
-            var da  = new OleDbDataAdapter(sql, cnn);
+            var dt = new DataTable();
+            var da = new OleDbDataAdapter(sql, cnn);
             da.Fill(dt);
             MTools.DisposeDbObject(da);
             MTools.DisposeDbObject(cnn);
@@ -510,15 +509,15 @@ namespace Blash
                 ? "SELECT MIN([date]) AS mindate, MAX([date]) AS maxdate, COUNT([date]) AS numdays FROM qyIntraday;"
                 : "SELECT MIN([date]) AS mindate, MAX([date]) AS maxdate, COUNT(*) AS numdays FROM qyDaily;";
 
-            var cnn    = CreateOleDbConnection(symbol, false, true);
-            var cmd    = new OleDbCommand(sql, cnn);
+            var cnn = CreateOleDbConnection(symbol, false, true);
+            var cmd = new OleDbCommand(sql, cnn);
             var reader = cmd.ExecuteReader();
             int retVal = 0;
             if (reader.Read())
             {
-                minDate = (DateTime)MTools.GetItemValue(reader["mindate"], null);
-                maxDate = (DateTime)MTools.GetItemValue(reader["maxdate"], null);
-                retVal  = (int)reader["numdays"];
+                minDate = Convert.ToDateTime(reader["mindate"]);
+                maxDate = Convert.ToDateTime(reader["maxdate"]);
+                retVal = (int)reader["numdays"];
             }
             reader.Close();
             MTools.DisposeDbObject(cmd);
@@ -531,8 +530,8 @@ namespace Blash
             string dailyPath = GetSecurityPath(symbol, false);
             if (!File.Exists(dailyPath)) return 0;
 
-            var sec             = SecurityCache.Security(symbol);
-            string sourceTable  = sec.Market.ID == 1 ? "tblMarketDates_PRC" : "tblMarketDates";
+            var sec = SecurityCache.Security(symbol);
+            string sourceTable = sec.Market.ID == 1 ? "tblMarketDates_PRC" : "tblMarketDates";
             MBlash.JetDbExt.LinkTable(dailyPath, "tblMarketDates", $";DATABASE={MasterDB.DataSource}", sourceTable);
             int links = 1;
 
@@ -620,9 +619,9 @@ namespace Blash
                       $"SELECT dateint,timeint,[open],high,low,[close],volume FROM tblIntraday " +
                       $"WHERE dateint>={begInt} AND dateint<={endInt};";
             }
-            var cmd      = CreateOleDbCommand(sec.Symbol, sql, false);
+            var cmd = CreateOleDbCommand(sec.Symbol, sql, false);
             int nRecords = cmd.ExecuteNonQuery();
-            string msg   = $"{nRecords} records copied for {sec.Symbol} between {begDate:yyyy-MM-dd} and {endDate:yyyy-MM-dd}";
+            string msg = $"{nRecords} records copied for {sec.Symbol} between {begDate:yyyy-MM-dd} and {endDate:yyyy-MM-dd}";
             MBlash.g_Log.WriteMsg(msg);
             Console.WriteLine(msg);
             MTools.DisposeDbObject(cmd);
@@ -630,11 +629,11 @@ namespace Blash
 
         private static void _deleteData(int begYear, Security sec, DateTime cutoffDate)
         {
-            int begInt   = MarketCalendar.DateToInt(new DateTime(begYear, 1, 1));
-            int endInt   = MarketCalendar.DateToInt(cutoffDate);
-            var cmd      = CreateOleDbCommand(sec.Symbol, $"DELETE FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};", false);
+            int begInt = MarketCalendar.DateToInt(new DateTime(begYear, 1, 1));
+            int endInt = MarketCalendar.DateToInt(cutoffDate);
+            var cmd = CreateOleDbCommand(sec.Symbol, $"DELETE FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};", false);
             int nRecords = cmd.ExecuteNonQuery();
-            string msg   = $"***{nRecords} records deleted for {sec.Symbol} between {new DateTime(begYear, 1, 1):yyyy-MM-dd} and {cutoffDate:yyyy-MM-dd}";
+            string msg = $"***{nRecords} records deleted for {sec.Symbol} between {new DateTime(begYear, 1, 1):yyyy-MM-dd} and {cutoffDate:yyyy-MM-dd}";
             MBlash.g_Log.WriteMsg(msg);
             Console.WriteLine(msg);
             MTools.DisposeDbObject(cmd);
@@ -649,7 +648,7 @@ namespace Blash
         {
             int begInt = MarketCalendar.DateToInt(begDate);
             int endInt = MarketCalendar.DateToInt(endDate);
-            var cmd    = CreateOleDbCommand(symbol, $"SELECT MAX(high) AS maxhigh FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};");
+            var cmd = CreateOleDbCommand(symbol, $"SELECT MAX(high) AS maxhigh FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};");
             int maxHigh = Convert.ToInt32(cmd.ExecuteScalar());
             MTools.DisposeDbObject(cmd);
             return maxHigh > MBlash.SMALLDB_MAX * 100m;
@@ -658,7 +657,7 @@ namespace Blash
         private static void _installIntradayQuery(string symbol, string tableName, string queryName)
         {
             string dbPath = GetSecurityPath(symbol, false);
-            string sql    = MBlash.JetDbExt.GetQuerySQL(dbPath, "qyIntraday").Replace("tblIntraday", tableName);
+            string sql = MBlash.JetDbExt.GetQuerySQL(dbPath, "qyIntraday").Replace("tblIntraday", tableName);
             MBlash.JetDbExt.InstallQuery(dbPath, queryName, sql);
         }
 
@@ -666,8 +665,8 @@ namespace Blash
         {
             int begInt = MarketCalendar.DateToInt(begDate);
             int endInt = MarketCalendar.DateToInt(endDate);
-            var cmd    = CreateOleDbCommand(symbol, $"SELECT COUNT(*) AS quoteCount FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};");
-            int count  = Convert.ToInt32(cmd.ExecuteScalar());
+            var cmd = CreateOleDbCommand(symbol, $"SELECT COUNT(*) AS quoteCount FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};");
+            int count = Convert.ToInt32(cmd.ExecuteScalar());
             MTools.DisposeDbObject(cmd);
             return count > 0;
         }
@@ -676,13 +675,13 @@ namespace Blash
         {
             int begInt = MarketCalendar.DateToInt(begDate);
             int endInt = MarketCalendar.DateToInt(endDate);
-            var cmd    = CreateOleDbCommand(symbol, $"SELECT COUNT(*) as QuoteCount, MAX(high) AS maxHigh FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};");
-            var dt     = MasterDB.GetDataTable(cmd);
+            var cmd = CreateOleDbCommand(symbol, $"SELECT COUNT(*) as QuoteCount, MAX(high) AS maxHigh FROM tblIntraday WHERE dateint>={begInt} AND dateint<={endInt};");
+            var dt = MasterDB.GetDataTable(cmd);
             long quoteCount = 0L, maxHigh = 0L;
             if (dt.Rows.Count > 0)
             {
                 quoteCount = dt.Rows[0].Value<long>("QuoteCount", 0L);
-                maxHigh    = dt.Rows[0].Value<long>("maxHigh",    0L);
+                maxHigh = dt.Rows[0].Value<long>("maxHigh", 0L);
             }
             MTools.DisposeDbObject(cmd);
             return (quoteCount, maxHigh);
@@ -714,9 +713,9 @@ namespace Blash
 
             if (createNew)
             {
-                var begDate    = cutoffDate.AddDays(1);
-                var endDate    = DateTime.Now.Date.AddDays(1);
-                bool largeDB   = _testLargeDB(sec.Symbol, begDate, endDate);
+                var begDate = cutoffDate.AddDays(1);
+                var endDate = DateTime.Now.Date.AddDays(1);
+                bool largeDB = _testLargeDB(sec.Symbol, begDate, endDate);
                 string intraPath = _createDB(true, largeDB, sec.Symbol);
                 _copyData(sec, intraPath, begDate, endDate);
                 _linkSecurityTable(dailyPath, intraPath, "tblIntraday");
@@ -733,7 +732,7 @@ namespace Blash
                     Console.WriteLine(m); MBlash.g_Log.WriteMsg(m);
                     continue;
                 }
-                bool largeDB     = _testLargeDB(sec.Symbol, begDate, endDate);
+                bool largeDB = _testLargeDB(sec.Symbol, begDate, endDate);
                 string intraPath = _createDB(true, largeDB, sec.Symbol, sec.Id, y);
                 if (string.IsNullOrEmpty(intraPath))
                 {

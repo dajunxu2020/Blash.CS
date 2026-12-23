@@ -76,7 +76,7 @@ namespace Blash
         private decimal Target
         {
             get => decimal.Parse(txtPrice.Text);
-            set => txtPrice.Text = MTools.FmtQuote(value);
+            set => txtPrice.Text = value.QuoteFormat();
         }
         decimal IAlert.Target { get => Target; set => Target = value; }
 

@@ -1,9 +1,7 @@
-using System;
+using Stock;
 using System.Data.OleDb;
 using System.Text.RegularExpressions;
-using System.Windows.Forms;
 using System.Xml;
-using Stock;
 using UI;
 using WPSNET.Common;
 
@@ -43,8 +41,8 @@ namespace Blash
             {
                 var node = tvwTrend.Nodes.Add(label);
                 node.Nodes.Add($" Tail: ({TradingSystem.GetSignSymbol((TrendSign)dr.GetInt(signCol))}){dr[lenCol]}");
-                node.Nodes.Add($"Trend: {MTools.FmtSignedNum(dr.Value(curCol, 0f), "0")}");
-                node.Nodes.Add($" Last: {MTools.FmtSignedNum(dr.Value(lastCol, 0f), "0")}");
+                node.Nodes.Add($"Trend: {dr.GetInt(curCol).SignedFormat("0")}");
+                node.Nodes.Add($" Last: {dr.GetInt(lastCol).SignedFormat("0")}");
                 node.ExpandAll();
             }
 

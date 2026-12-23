@@ -19,7 +19,7 @@ namespace Blash
             int count = 0;
             foreach (DataRow dr in dt.Rows)
             {
-                string itemText = (GetItemValue(dr[tx], string.Empty) as string ?? "").Trim();
+                string itemText = dr.GetString(tx).Trim();
                 if (!string.IsNullOrEmpty(itemText))
                 {
                     count++;
@@ -72,21 +72,17 @@ namespace Blash
             try { proc?.WaitForExit(3000); } catch { }
         }
 
-        public static object GetItemValue(object item, object defVal = null)
+
+#if obsolete
+        public static string FmtQuote(decimal quote)
         {
-            try   { return item is DBNull && defVal != null ? defVal : item; }
-            catch { return defVal; }
+            if (quote == 0m) return string.Empty;
+            string retVal = quote.ToString("0.00");
+            return retVal.Length < 4 ? retVal.PadLeft(4) : retVal;
         }
 
-        public static object GetItemValue(DataRow dr, string key, object defVal)
-        {
-            try
-            {
-                var item = dr[key];
-                return item is DBNull && defVal != null ? defVal : item;
-            }
-            catch { return defVal; }
-        }
+        public static string FmtDate(DateTime tradeDate, string fmt = "MM/dd/yyyy") =>
+            tradeDate.IsValid() ? tradeDate.ToString(fmt) : "";
 
         public static string FmtData(object data, string fmt, string defVal = "")
         {
@@ -96,16 +92,6 @@ namespace Blash
 
         public static string FmtRowItem(object val, string fmt, string defVal = "") =>
             FmtData(val, fmt, defVal);
-
-        public static string FmtQuote(decimal quote)
-        {
-            if (quote == 0m) return "";
-            string retVal = quote.ToString("0.00");
-            return retVal.Length < 4 ? retVal.PadLeft(4) : retVal;
-        }
-
-        public static string FmtDate(DateTime tradeDate, string fmt = "MM/dd/yyyy") =>
-            tradeDate.IsValid() ? tradeDate.ToString(fmt) : "";
 
         public static string FmtLong(int num) => num != 0 ? num.ToString() : "0";
 
@@ -122,6 +108,8 @@ namespace Blash
 
         // week number since 1/1/1995
         public static int Week(DateTime d) => (d - new DateTime(1995, 1, 1)).Days / 7;
+
+#endif
 
         public static void AddListItem(ComboBox cbo, string text, int value) =>
             cbo.Items.Insert(cbo.Items.Count, new VbListItem(text, value));
@@ -167,6 +155,20 @@ namespace Blash
             return retVal;
         }
 
+        public static object GetItemValue(object value, object defaultValue)
+        {
+            if (value is DBNull || value is null) return defaultValue;
+            return value;
+        }
+
+        public static T GetItemValue<T>(object value, T defaultValue)
+        {
+            if (value is DBNull || value is null) return defaultValue;
+            try { return (T)Convert.ChangeType(value, typeof(T)); }
+            catch { return defaultValue; }
+        }
+
+#if false
         public static void OpenTextWindow(string text)
         {
             const string TextPath = @"c:\temp\dump.txt";
@@ -179,6 +181,7 @@ namespace Blash
             var cmd = new OleDbCommand(cmdText, cnn);
             return cmd.ExecuteReader();
         }
+#endif
 
         public static void DisposeDbObject(object connectObject)
         {

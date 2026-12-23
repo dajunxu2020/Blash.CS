@@ -72,36 +72,26 @@ namespace Blash
         [DebuggerStepThrough()]
         private void InitializeComponent()
         {
-            var resources = new System.ComponentModel.ComponentResourceManager(typeof(FData));
             fraEdit = new GroupBox();
             cmdCalcWap = new Button();
-            cmdCalcWap.Click += new EventHandler(cmdCalcWap_Click);
             cmdFindGap = new Button();
-            cmdFindGap.Click += new EventHandler(cmdFindGap_Click);
             cmdFindSpike = new Button();
-            cmdFindSpike.Click += new EventHandler(cmdFindSpike_Click);
             cmdGetData = new Button();
-            cmdGetData.Click += new EventHandler(cmdGetData_Click);
             dtpDate = new DateTimePicker();
             txtWap = new TextBox();
             cmdFixSpike = new Button();
-            cmdFixSpike.Click += new EventHandler(cmdFixSpike_Click);
             cmdDelete = new Button();
-            cmdDelete.Click += new EventHandler(cmdDelete_Click);
             chkVol = new CheckBox();
             txtTop = new TextBox();
             cmdApplyRatio = new Button();
-            cmdApplyRatio.Click += new EventHandler(cmdApplyRatio_Click);
             txtBot = new TextBox();
             cmdUpdate = new Button();
-            cmdUpdate.Click += new EventHandler(cmdUpdate_Click);
             txtHigh = new TextBox();
             txtLow = new TextBox();
             txtOpen = new TextBox();
             txtLast = new TextBox();
             txtVol = new TextBox();
             cmdAdd = new Button();
-            cmdAdd.Click += new EventHandler(cmdAdd_Click);
             Label1 = new Label();
             Line1 = new Label();
             _lblDateTime_3 = new Label();
@@ -111,13 +101,9 @@ namespace Blash
             Label6 = new Label();
             Label7 = new Label();
             _optDataType_1 = new RadioButton();
-            _optDataType_1.CheckedChanged += new EventHandler(optDataType_CheckedChanged);
             _optDataType_0 = new RadioButton();
-            _optDataType_0.CheckedChanged += new EventHandler(optDataType_CheckedChanged);
-            xdrRange = new UI.XDateRange();
-            xdrRange.Change += xdrRange_Change;
-            lvwData = new UI.ListViewEx();
-            lvwData.ItemActivate += lvwData_ItemActivate;
+            xdrRange = new XDateRange();
+            lvwData = new ListViewEx();
             _lvwData_ColumnHeader_1 = new ColumnHeader();
             _lvwData_ColumnHeader_2 = new ColumnHeader();
             _lvwData_ColumnHeader_3 = new ColumnHeader();
@@ -127,9 +113,7 @@ namespace Blash
             _lvwData_ColumnHeader_7 = new ColumnHeader();
             ofDialog = new OpenFileDialog();
             cmdLoad = new Button();
-            cmdLoad.Click += new EventHandler(cmdLoad_Click);
             cmdSave = new Button();
-            cmdSave.Click += new EventHandler(cmdSave_Click);
             cboDPs = new ComboBox();
             cboDSs = new ComboBox();
             Label2 = new Label();
@@ -137,9 +121,7 @@ namespace Blash
             chkZeroVol = new CheckBox();
             GroupBox1 = new GroupBox();
             nudNew = new NumericUpDown();
-            nudNew.ValueChanged += new EventHandler(nudNew_ValueChanged);
             nudOld = new NumericUpDown();
-            nudOld.ValueChanged += new EventHandler(nudOld_ValueChanged);
             Label14 = new Label();
             lblVN = new Label();
             lblVO = new Label();
@@ -148,17 +130,15 @@ namespace Blash
             lblPO = new Label();
             Label10 = new Label();
             chkPrice = new CheckBox();
-            chkPrice.CheckedChanged += new EventHandler(chkPrice_CheckedChanged);
             dtpBatchDate = new DateTimePicker();
             Label9 = new Label();
             Label8 = new Label();
             chkBatchVol = new CheckBox();
-            chkBatchVol.CheckedChanged += new EventHandler(chkBatchVol_CheckedChanged);
             cmdApplyRatioBatch = new Button();
-            cmdApplyRatioBatch.Click += new EventHandler(cmdApplyRatioBatch_Click);
             lblVolTotal = new Label();
             txtVolTotal = new TextBox();
             lblCount = new Label();
+            cmdRepair = new Button();
             fraEdit.SuspendLayout();
             GroupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudNew).BeginInit();
@@ -197,10 +177,12 @@ namespace Blash
             fraEdit.Controls.Add(Label6);
             fraEdit.Controls.Add(Label7);
             fraEdit.ForeColor = SystemColors.ControlText;
-            fraEdit.Location = new Point(16, 447);
+            fraEdit.Location = new Point(19, 516);
+            fraEdit.Margin = new Padding(4, 3, 4, 3);
             fraEdit.Name = "fraEdit";
+            fraEdit.Padding = new Padding(4, 3, 4, 3);
             fraEdit.RightToLeft = RightToLeft.No;
-            fraEdit.Size = new Size(466, 137);
+            fraEdit.Size = new Size(544, 158);
             fraEdit.TabIndex = 7;
             fraEdit.TabStop = false;
             fraEdit.Text = "Edit Quote";
@@ -208,63 +190,68 @@ namespace Blash
             // cmdCalcWap
             // 
             cmdCalcWap.BackColor = SystemColors.Control;
-            cmdCalcWap.Cursor = Cursors.Default;
             cmdCalcWap.ForeColor = SystemColors.ControlText;
-            cmdCalcWap.Location = new Point(315, 65);
+            cmdCalcWap.Location = new Point(368, 75);
+            cmdCalcWap.Margin = new Padding(4, 3, 4, 3);
             cmdCalcWap.Name = "cmdCalcWap";
             cmdCalcWap.RightToLeft = RightToLeft.No;
-            cmdCalcWap.Size = new Size(63, 21);
+            cmdCalcWap.Size = new Size(74, 24);
             cmdCalcWap.TabIndex = 39;
             cmdCalcWap.Text = "Calc Wap";
             cmdCalcWap.UseVisualStyleBackColor = false;
+            cmdCalcWap.Click += cmdCalcWap_Click;
             // 
             // cmdFindGap
             // 
             cmdFindGap.BackColor = SystemColors.Control;
-            cmdFindGap.Cursor = Cursors.Default;
             cmdFindGap.ForeColor = SystemColors.ControlText;
-            cmdFindGap.Location = new Point(105, 104);
+            cmdFindGap.Location = new Point(122, 120);
+            cmdFindGap.Margin = new Padding(4, 3, 4, 3);
             cmdFindGap.Name = "cmdFindGap";
             cmdFindGap.RightToLeft = RightToLeft.No;
-            cmdFindGap.Size = new Size(72, 25);
+            cmdFindGap.Size = new Size(84, 29);
             cmdFindGap.TabIndex = 38;
             cmdFindGap.Text = "Find Gap";
             cmdFindGap.UseVisualStyleBackColor = false;
+            cmdFindGap.Click += cmdFindGap_Click;
             // 
             // cmdFindSpike
             // 
             cmdFindSpike.BackColor = SystemColors.Control;
-            cmdFindSpike.Cursor = Cursors.Default;
             cmdFindSpike.Enabled = false;
             cmdFindSpike.ForeColor = SystemColors.ControlText;
-            cmdFindSpike.Location = new Point(8, 104);
+            cmdFindSpike.Location = new Point(9, 120);
+            cmdFindSpike.Margin = new Padding(4, 3, 4, 3);
             cmdFindSpike.Name = "cmdFindSpike";
             cmdFindSpike.RightToLeft = RightToLeft.No;
-            cmdFindSpike.Size = new Size(72, 25);
+            cmdFindSpike.Size = new Size(84, 29);
             cmdFindSpike.TabIndex = 37;
             cmdFindSpike.Text = "Find Spike";
             cmdFindSpike.UseVisualStyleBackColor = false;
+            cmdFindSpike.Click += cmdFindSpike_Click;
             // 
             // cmdGetData
             // 
             cmdGetData.BackColor = SystemColors.Control;
-            cmdGetData.Cursor = Cursors.Default;
             cmdGetData.ForeColor = SystemColors.ControlText;
-            cmdGetData.Location = new Point(8, 64);
+            cmdGetData.Location = new Point(9, 74);
+            cmdGetData.Margin = new Padding(4, 3, 4, 3);
             cmdGetData.Name = "cmdGetData";
             cmdGetData.RightToLeft = RightToLeft.No;
-            cmdGetData.Size = new Size(65, 21);
+            cmdGetData.Size = new Size(76, 24);
             cmdGetData.TabIndex = 36;
             cmdGetData.Text = "Get Quote";
             cmdGetData.UseVisualStyleBackColor = false;
+            cmdGetData.Click += cmdGetData_Click;
             // 
             // dtpDate
             // 
             dtpDate.CustomFormat = "MM/dd/yyyy hh:mm";
             dtpDate.Format = DateTimePickerFormat.Custom;
-            dtpDate.Location = new Point(8, 38);
+            dtpDate.Location = new Point(9, 44);
+            dtpDate.Margin = new Padding(4, 3, 4, 3);
             dtpDate.Name = "dtpDate";
-            dtpDate.Size = new Size(117, 20);
+            dtpDate.Size = new Size(136, 23);
             dtpDate.TabIndex = 35;
             // 
             // txtWap
@@ -273,41 +260,44 @@ namespace Blash
             txtWap.BackColor = SystemColors.Window;
             txtWap.Cursor = Cursors.IBeam;
             txtWap.ForeColor = SystemColors.WindowText;
-            txtWap.Location = new Point(336, 36);
+            txtWap.Location = new Point(392, 42);
+            txtWap.Margin = new Padding(4, 3, 4, 3);
             txtWap.MaxLength = 0;
             txtWap.Name = "txtWap";
             txtWap.RightToLeft = RightToLeft.No;
-            txtWap.Size = new Size(45, 20);
+            txtWap.Size = new Size(52, 23);
             txtWap.TabIndex = 32;
             txtWap.TextAlign = HorizontalAlignment.Right;
             // 
             // cmdFixSpike
             // 
             cmdFixSpike.BackColor = SystemColors.Control;
-            cmdFixSpike.Cursor = Cursors.Default;
             cmdFixSpike.Enabled = false;
             cmdFixSpike.ForeColor = SystemColors.ControlText;
-            cmdFixSpike.Location = new Point(387, 64);
+            cmdFixSpike.Location = new Point(451, 74);
+            cmdFixSpike.Margin = new Padding(4, 3, 4, 3);
             cmdFixSpike.Name = "cmdFixSpike";
             cmdFixSpike.RightToLeft = RightToLeft.No;
-            cmdFixSpike.Size = new Size(68, 21);
+            cmdFixSpike.Size = new Size(79, 24);
             cmdFixSpike.TabIndex = 28;
             cmdFixSpike.Text = "Fix Spike";
             cmdFixSpike.UseVisualStyleBackColor = false;
+            cmdFixSpike.Click += cmdFixSpike_Click;
             // 
             // cmdDelete
             // 
             cmdDelete.BackColor = SystemColors.Control;
-            cmdDelete.Cursor = Cursors.Default;
             cmdDelete.Enabled = false;
             cmdDelete.ForeColor = SystemColors.ControlText;
-            cmdDelete.Location = new Point(203, 104);
+            cmdDelete.Location = new Point(237, 120);
+            cmdDelete.Margin = new Padding(4, 3, 4, 3);
             cmdDelete.Name = "cmdDelete";
             cmdDelete.RightToLeft = RightToLeft.No;
-            cmdDelete.Size = new Size(72, 25);
+            cmdDelete.Size = new Size(84, 29);
             cmdDelete.TabIndex = 27;
             cmdDelete.Text = "Delete";
             cmdDelete.UseVisualStyleBackColor = false;
+            cmdDelete.Click += cmdDelete_Click;
             // 
             // chkVol
             // 
@@ -315,12 +305,12 @@ namespace Blash
             chkVol.BackColor = SystemColors.Control;
             chkVol.Checked = true;
             chkVol.CheckState = CheckState.Checked;
-            chkVol.Cursor = Cursors.Default;
             chkVol.ForeColor = SystemColors.ControlText;
-            chkVol.Location = new Point(212, 67);
+            chkVol.Location = new Point(247, 77);
+            chkVol.Margin = new Padding(4, 3, 4, 3);
             chkVol.Name = "chkVol";
             chkVol.RightToLeft = RightToLeft.No;
-            chkVol.Size = new Size(67, 17);
+            chkVol.Size = new Size(70, 19);
             chkVol.TabIndex = 26;
             chkVol.Text = "Incl. Vol.";
             chkVol.UseVisualStyleBackColor = false;
@@ -331,26 +321,28 @@ namespace Blash
             txtTop.BackColor = SystemColors.Window;
             txtTop.Cursor = Cursors.IBeam;
             txtTop.ForeColor = SystemColors.WindowText;
-            txtTop.Location = new Point(161, 66);
+            txtTop.Location = new Point(188, 76);
+            txtTop.Margin = new Padding(4, 3, 4, 3);
             txtTop.MaxLength = 0;
             txtTop.Name = "txtTop";
             txtTop.RightToLeft = RightToLeft.No;
-            txtTop.Size = new Size(16, 20);
+            txtTop.Size = new Size(18, 23);
             txtTop.TabIndex = 24;
             txtTop.Text = "1";
             // 
             // cmdApplyRatio
             // 
             cmdApplyRatio.BackColor = SystemColors.Control;
-            cmdApplyRatio.Cursor = Cursors.Default;
             cmdApplyRatio.ForeColor = SystemColors.ControlText;
-            cmdApplyRatio.Location = new Point(89, 64);
+            cmdApplyRatio.Location = new Point(104, 74);
+            cmdApplyRatio.Margin = new Padding(4, 3, 4, 3);
             cmdApplyRatio.Name = "cmdApplyRatio";
             cmdApplyRatio.RightToLeft = RightToLeft.No;
-            cmdApplyRatio.Size = new Size(68, 21);
+            cmdApplyRatio.Size = new Size(79, 24);
             cmdApplyRatio.TabIndex = 23;
             cmdApplyRatio.Text = "Appy Ratio";
             cmdApplyRatio.UseVisualStyleBackColor = false;
+            cmdApplyRatio.Click += cmdApplyRatio_Click;
             // 
             // txtBot
             // 
@@ -358,26 +350,28 @@ namespace Blash
             txtBot.BackColor = SystemColors.Window;
             txtBot.Cursor = Cursors.IBeam;
             txtBot.ForeColor = SystemColors.WindowText;
-            txtBot.Location = new Point(185, 66);
+            txtBot.Location = new Point(216, 76);
+            txtBot.Margin = new Padding(4, 3, 4, 3);
             txtBot.MaxLength = 0;
             txtBot.Name = "txtBot";
             txtBot.RightToLeft = RightToLeft.No;
-            txtBot.Size = new Size(16, 20);
+            txtBot.Size = new Size(18, 23);
             txtBot.TabIndex = 22;
             txtBot.Text = "1";
             // 
             // cmdUpdate
             // 
             cmdUpdate.BackColor = SystemColors.Control;
-            cmdUpdate.Cursor = Cursors.Default;
             cmdUpdate.ForeColor = SystemColors.ControlText;
-            cmdUpdate.Location = new Point(384, 104);
+            cmdUpdate.Location = new Point(448, 120);
+            cmdUpdate.Margin = new Padding(4, 3, 4, 3);
             cmdUpdate.Name = "cmdUpdate";
             cmdUpdate.RightToLeft = RightToLeft.No;
-            cmdUpdate.Size = new Size(72, 25);
+            cmdUpdate.Size = new Size(84, 29);
             cmdUpdate.TabIndex = 14;
             cmdUpdate.Text = "Update";
             cmdUpdate.UseVisualStyleBackColor = false;
+            cmdUpdate.Click += cmdUpdate_Click;
             // 
             // txtHigh
             // 
@@ -385,11 +379,12 @@ namespace Blash
             txtHigh.BackColor = SystemColors.Window;
             txtHigh.Cursor = Cursors.IBeam;
             txtHigh.ForeColor = SystemColors.WindowText;
-            txtHigh.Location = new Point(183, 36);
+            txtHigh.Location = new Point(214, 42);
+            txtHigh.Margin = new Padding(4, 3, 4, 3);
             txtHigh.MaxLength = 0;
             txtHigh.Name = "txtHigh";
             txtHigh.RightToLeft = RightToLeft.No;
-            txtHigh.Size = new Size(45, 20);
+            txtHigh.Size = new Size(52, 23);
             txtHigh.TabIndex = 13;
             txtHigh.TextAlign = HorizontalAlignment.Right;
             // 
@@ -399,11 +394,12 @@ namespace Blash
             txtLow.BackColor = SystemColors.Window;
             txtLow.Cursor = Cursors.IBeam;
             txtLow.ForeColor = SystemColors.WindowText;
-            txtLow.Location = new Point(234, 36);
+            txtLow.Location = new Point(273, 42);
+            txtLow.Margin = new Padding(4, 3, 4, 3);
             txtLow.MaxLength = 0;
             txtLow.Name = "txtLow";
             txtLow.RightToLeft = RightToLeft.No;
-            txtLow.Size = new Size(45, 20);
+            txtLow.Size = new Size(52, 23);
             txtLow.TabIndex = 12;
             txtLow.TextAlign = HorizontalAlignment.Right;
             // 
@@ -413,11 +409,12 @@ namespace Blash
             txtOpen.BackColor = SystemColors.Window;
             txtOpen.Cursor = Cursors.IBeam;
             txtOpen.ForeColor = SystemColors.WindowText;
-            txtOpen.Location = new Point(132, 36);
+            txtOpen.Location = new Point(154, 42);
+            txtOpen.Margin = new Padding(4, 3, 4, 3);
             txtOpen.MaxLength = 0;
             txtOpen.Name = "txtOpen";
             txtOpen.RightToLeft = RightToLeft.No;
-            txtOpen.Size = new Size(45, 20);
+            txtOpen.Size = new Size(52, 23);
             txtOpen.TabIndex = 11;
             txtOpen.TextAlign = HorizontalAlignment.Right;
             // 
@@ -427,11 +424,12 @@ namespace Blash
             txtLast.BackColor = SystemColors.Window;
             txtLast.Cursor = Cursors.IBeam;
             txtLast.ForeColor = SystemColors.WindowText;
-            txtLast.Location = new Point(285, 36);
+            txtLast.Location = new Point(332, 42);
+            txtLast.Margin = new Padding(4, 3, 4, 3);
             txtLast.MaxLength = 0;
             txtLast.Name = "txtLast";
             txtLast.RightToLeft = RightToLeft.No;
-            txtLast.Size = new Size(45, 20);
+            txtLast.Size = new Size(52, 23);
             txtLast.TabIndex = 10;
             txtLast.TextAlign = HorizontalAlignment.Right;
             // 
@@ -441,105 +439,108 @@ namespace Blash
             txtVol.BackColor = SystemColors.Window;
             txtVol.Cursor = Cursors.IBeam;
             txtVol.ForeColor = SystemColors.WindowText;
-            txtVol.Location = new Point(392, 36);
+            txtVol.Location = new Point(457, 42);
+            txtVol.Margin = new Padding(4, 3, 4, 3);
             txtVol.MaxLength = 0;
             txtVol.Name = "txtVol";
             txtVol.RightToLeft = RightToLeft.No;
-            txtVol.Size = new Size(55, 20);
+            txtVol.Size = new Size(63, 23);
             txtVol.TabIndex = 9;
             txtVol.TextAlign = HorizontalAlignment.Right;
             // 
             // cmdAdd
             // 
             cmdAdd.BackColor = SystemColors.Control;
-            cmdAdd.Cursor = Cursors.Default;
             cmdAdd.ForeColor = SystemColors.ControlText;
-            cmdAdd.Location = new Point(294, 104);
+            cmdAdd.Location = new Point(343, 120);
+            cmdAdd.Margin = new Padding(4, 3, 4, 3);
             cmdAdd.Name = "cmdAdd";
             cmdAdd.RightToLeft = RightToLeft.No;
-            cmdAdd.Size = new Size(72, 25);
+            cmdAdd.Size = new Size(84, 29);
             cmdAdd.TabIndex = 8;
             cmdAdd.Text = "Add";
             cmdAdd.UseVisualStyleBackColor = false;
+            cmdAdd.Click += cmdAdd_Click;
             // 
             // Label1
             // 
             Label1.BackColor = SystemColors.Control;
-            Label1.Cursor = Cursors.Default;
             Label1.ForeColor = SystemColors.ControlText;
-            Label1.Location = new Point(345, 20);
+            Label1.Location = new Point(402, 23);
+            Label1.Margin = new Padding(4, 0, 4, 0);
             Label1.Name = "Label1";
             Label1.RightToLeft = RightToLeft.No;
-            Label1.Size = new Size(33, 13);
+            Label1.Size = new Size(38, 15);
             Label1.TabIndex = 33;
             Label1.Text = "Wap";
             // 
             // Line1
             // 
             Line1.BackColor = Color.FromArgb(0, 192, 0);
-            Line1.Location = new Point(9, 91);
+            Line1.Location = new Point(10, 105);
+            Line1.Margin = new Padding(4, 0, 4, 0);
             Line1.Name = "Line1";
-            Line1.Size = new Size(450, 2);
+            Line1.Size = new Size(525, 2);
             Line1.TabIndex = 34;
             // 
             // _lblDateTime_3
             // 
             _lblDateTime_3.AutoSize = true;
             _lblDateTime_3.BackColor = SystemColors.Control;
-            _lblDateTime_3.Cursor = Cursors.Default;
             _lblDateTime_3.ForeColor = SystemColors.ControlText;
-            _lblDateTime_3.Location = new Point(12, 20);
+            _lblDateTime_3.Location = new Point(14, 23);
+            _lblDateTime_3.Margin = new Padding(4, 0, 4, 0);
             _lblDateTime_3.Name = "_lblDateTime_3";
             _lblDateTime_3.RightToLeft = RightToLeft.No;
-            _lblDateTime_3.Size = new Size(30, 13);
+            _lblDateTime_3.Size = new Size(31, 15);
             _lblDateTime_3.TabIndex = 20;
             _lblDateTime_3.Text = "Date";
             // 
             // Label5
             // 
             Label5.BackColor = SystemColors.Control;
-            Label5.Cursor = Cursors.Default;
             Label5.ForeColor = SystemColors.ControlText;
-            Label5.Location = new Point(189, 20);
+            Label5.Location = new Point(220, 23);
+            Label5.Margin = new Padding(4, 0, 4, 0);
             Label5.Name = "Label5";
             Label5.RightToLeft = RightToLeft.No;
-            Label5.Size = new Size(33, 13);
+            Label5.Size = new Size(38, 15);
             Label5.TabIndex = 19;
             Label5.Text = "High";
             // 
             // Label4
             // 
             Label4.BackColor = SystemColors.Control;
-            Label4.Cursor = Cursors.Default;
             Label4.ForeColor = SystemColors.ControlText;
-            Label4.Location = new Point(242, 20);
+            Label4.Location = new Point(282, 23);
+            Label4.Margin = new Padding(4, 0, 4, 0);
             Label4.Name = "Label4";
             Label4.RightToLeft = RightToLeft.No;
-            Label4.Size = new Size(33, 13);
+            Label4.Size = new Size(38, 15);
             Label4.TabIndex = 18;
             Label4.Text = "Low";
             // 
             // _Label3_2
             // 
             _Label3_2.BackColor = SystemColors.Control;
-            _Label3_2.Cursor = Cursors.Default;
             _Label3_2.ForeColor = SystemColors.ControlText;
-            _Label3_2.Location = new Point(136, 20);
+            _Label3_2.Location = new Point(159, 23);
+            _Label3_2.Margin = new Padding(4, 0, 4, 0);
             _Label3_2.Name = "_Label3_2";
             _Label3_2.RightToLeft = RightToLeft.No;
-            _Label3_2.Size = new Size(33, 13);
+            _Label3_2.Size = new Size(38, 15);
             _Label3_2.TabIndex = 17;
             _Label3_2.Text = "Open";
             // 
             // Label6
             // 
             Label6.BackColor = SystemColors.Control;
-            Label6.Cursor = Cursors.Default;
             Label6.ForeColor = SystemColors.ControlText;
-            Label6.Location = new Point(297, 20);
+            Label6.Location = new Point(346, 23);
+            Label6.Margin = new Padding(4, 0, 4, 0);
             Label6.Name = "Label6";
             Label6.RightToLeft = RightToLeft.No;
-            Label6.Size = new Size(33, 13);
+            Label6.Size = new Size(38, 15);
             Label6.TabIndex = 16;
             Label6.Text = "Close";
             // 
@@ -547,12 +548,12 @@ namespace Blash
             // 
             Label7.AutoSize = true;
             Label7.BackColor = SystemColors.Control;
-            Label7.Cursor = Cursors.Default;
             Label7.ForeColor = SystemColors.ControlText;
-            Label7.Location = new Point(405, 20);
+            Label7.Location = new Point(472, 23);
+            Label7.Margin = new Padding(4, 0, 4, 0);
             Label7.Name = "Label7";
             Label7.RightToLeft = RightToLeft.No;
-            Label7.Size = new Size(42, 13);
+            Label7.Size = new Size(47, 15);
             Label7.TabIndex = 15;
             Label7.Text = "Volume";
             // 
@@ -560,44 +561,43 @@ namespace Blash
             // 
             _optDataType_1.AutoSize = true;
             _optDataType_1.BackColor = SystemColors.Control;
-            _optDataType_1.Cursor = Cursors.Default;
             _optDataType_1.ForeColor = SystemColors.ControlText;
-            _optDataType_1.Location = new Point(15, 33);
+            _optDataType_1.Location = new Point(18, 38);
+            _optDataType_1.Margin = new Padding(4, 3, 4, 3);
             _optDataType_1.Name = "_optDataType_1";
             _optDataType_1.RightToLeft = RightToLeft.No;
-            _optDataType_1.Size = new Size(63, 17);
+            _optDataType_1.Size = new Size(68, 19);
             _optDataType_1.TabIndex = 4;
             _optDataType_1.TabStop = true;
             _optDataType_1.Text = "Intraday";
             _optDataType_1.UseVisualStyleBackColor = false;
+            _optDataType_1.CheckedChanged += optDataType_CheckedChanged;
             // 
             // _optDataType_0
             // 
             _optDataType_0.AutoSize = true;
             _optDataType_0.BackColor = SystemColors.Control;
             _optDataType_0.Checked = true;
-            _optDataType_0.Cursor = Cursors.Default;
             _optDataType_0.ForeColor = SystemColors.ControlText;
-            _optDataType_0.Location = new Point(16, 14);
+            _optDataType_0.Location = new Point(19, 16);
+            _optDataType_0.Margin = new Padding(4, 3, 4, 3);
             _optDataType_0.Name = "_optDataType_0";
             _optDataType_0.RightToLeft = RightToLeft.No;
-            _optDataType_0.Size = new Size(48, 17);
+            _optDataType_0.Size = new Size(51, 19);
             _optDataType_0.TabIndex = 3;
             _optDataType_0.TabStop = true;
             _optDataType_0.Text = "Daily";
             _optDataType_0.UseVisualStyleBackColor = false;
+            _optDataType_0.CheckedChanged += optDataType_CheckedChanged;
             // 
             // xdrRange
             // 
-            xdrRange.BegDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
-            xdrRange.Caption = "Select Date";
-            xdrRange.EndDate = new DateTime(2006, 10, 29, 0, 0, 0, 0);
-            xdrRange.Location = new Point(102, 6);
-            xdrRange.MaxDate = new DateTime(2007, 5, 20, 14, 44, 57, 839);
-            xdrRange.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
+            xdrRange.Location = new Point(119, 7);
+            xdrRange.Margin = new Padding(4, 3, 4, 3);
             xdrRange.Name = "xdrRange";
             xdrRange.Size = new Size(189, 69);
             xdrRange.TabIndex = 1;
+            xdrRange.Change += xdrRange_Change;
             // 
             // lvwData
             // 
@@ -605,21 +605,20 @@ namespace Blash
             lvwData.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             lvwData.BackColor = SystemColors.Window;
             lvwData.Columns.AddRange(new ColumnHeader[] { _lvwData_ColumnHeader_1, _lvwData_ColumnHeader_2, _lvwData_ColumnHeader_3, _lvwData_ColumnHeader_4, _lvwData_ColumnHeader_5, _lvwData_ColumnHeader_6, _lvwData_ColumnHeader_7 });
-            lvwData.DefaultSortType = UI.ListViewExSortType.Automatic;
             lvwData.ForeColor = SystemColors.WindowText;
             lvwData.FullRowSelect = true;
             lvwData.GridLines = true;
-            lvwData.HideSelection = false;
             lvwData.LabelEdit = true;
             lvwData.LabelWrap = false;
-            lvwData.Location = new Point(14, 104);
+            lvwData.Location = new Point(16, 120);
+            lvwData.Margin = new Padding(4, 3, 4, 3);
             lvwData.MultiSelect = false;
             lvwData.Name = "lvwData";
-            lvwData.Size = new Size(468, 288);
+            lvwData.Size = new Size(545, 332);
             lvwData.TabIndex = 0;
-            lvwData.TooltipStyle = UI.ListViewExTooltipStyle.None;
             lvwData.UseCompatibleStateImageBehavior = false;
-            lvwData.View = View.Details;
+            lvwData.View = View.LargeIcon;
+            lvwData.ItemActivate += lvwData_ItemActivate;
             // 
             // _lvwData_ColumnHeader_1
             // 
@@ -664,56 +663,64 @@ namespace Blash
             // 
             // cmdLoad
             // 
-            cmdLoad.Location = new Point(424, 12);
+            cmdLoad.Location = new Point(495, 14);
+            cmdLoad.Margin = new Padding(4, 3, 4, 3);
             cmdLoad.Name = "cmdLoad";
-            cmdLoad.Size = new Size(69, 28);
+            cmdLoad.Size = new Size(80, 32);
             cmdLoad.TabIndex = 8;
             cmdLoad.Text = "Load";
             cmdLoad.UseVisualStyleBackColor = true;
+            cmdLoad.Click += cmdLoad_Click;
             // 
             // cmdSave
             // 
             cmdSave.Enabled = false;
-            cmdSave.Location = new Point(424, 46);
+            cmdSave.Location = new Point(495, 53);
+            cmdSave.Margin = new Padding(4, 3, 4, 3);
             cmdSave.Name = "cmdSave";
-            cmdSave.Size = new Size(69, 27);
+            cmdSave.Size = new Size(80, 31);
             cmdSave.TabIndex = 9;
             cmdSave.Text = "Save";
             cmdSave.UseVisualStyleBackColor = true;
+            cmdSave.Click += cmdSave_Click;
             // 
             // cboDPs
             // 
             cboDPs.DropDownStyle = ComboBoxStyle.DropDownList;
             cboDPs.FormattingEnabled = true;
-            cboDPs.Location = new Point(331, 17);
+            cboDPs.Location = new Point(386, 20);
+            cboDPs.Margin = new Padding(4, 3, 4, 3);
             cboDPs.Name = "cboDPs";
-            cboDPs.Size = new Size(86, 21);
+            cboDPs.Size = new Size(100, 23);
             cboDPs.TabIndex = 10;
             // 
             // cboDSs
             // 
             cboDSs.DropDownStyle = ComboBoxStyle.DropDownList;
             cboDSs.FormattingEnabled = true;
-            cboDSs.Location = new Point(331, 50);
+            cboDSs.Location = new Point(386, 58);
+            cboDSs.Margin = new Padding(4, 3, 4, 3);
             cboDSs.Name = "cboDSs";
-            cboDSs.Size = new Size(86, 21);
+            cboDSs.Size = new Size(100, 23);
             cboDSs.TabIndex = 12;
             // 
             // Label2
             // 
             Label2.AutoSize = true;
-            Label2.Location = new Point(294, 22);
+            Label2.Location = new Point(343, 25);
+            Label2.Margin = new Padding(4, 0, 4, 0);
             Label2.Name = "Label2";
-            Label2.Size = new Size(33, 13);
+            Label2.Size = new Size(38, 15);
             Label2.TabIndex = 13;
             Label2.Text = "From:";
             // 
             // Label3
             // 
             Label3.AutoSize = true;
-            Label3.Location = new Point(302, 53);
+            Label3.Location = new Point(352, 61);
+            Label3.Margin = new Padding(4, 0, 4, 0);
             Label3.Name = "Label3";
-            Label3.Size = new Size(23, 13);
+            Label3.Size = new Size(23, 15);
             Label3.TabIndex = 14;
             Label3.Text = "To:";
             // 
@@ -721,12 +728,12 @@ namespace Blash
             // 
             chkZeroVol.AutoSize = true;
             chkZeroVol.BackColor = SystemColors.Control;
-            chkZeroVol.Cursor = Cursors.Default;
             chkZeroVol.ForeColor = SystemColors.ControlText;
-            chkZeroVol.Location = new Point(16, 57);
+            chkZeroVol.Location = new Point(19, 66);
+            chkZeroVol.Margin = new Padding(4, 3, 4, 3);
             chkZeroVol.Name = "chkZeroVol";
             chkZeroVol.RightToLeft = RightToLeft.No;
-            chkZeroVol.Size = new Size(70, 17);
+            chkZeroVol.Size = new Size(75, 19);
             chkZeroVol.TabIndex = 27;
             chkZeroVol.Text = "0 Volume";
             chkZeroVol.UseVisualStyleBackColor = false;
@@ -748,43 +755,49 @@ namespace Blash
             GroupBox1.Controls.Add(Label8);
             GroupBox1.Controls.Add(chkBatchVol);
             GroupBox1.Controls.Add(cmdApplyRatioBatch);
-            GroupBox1.Location = new Point(12, 398);
+            GroupBox1.Location = new Point(14, 459);
+            GroupBox1.Margin = new Padding(4, 3, 4, 3);
             GroupBox1.Name = "GroupBox1";
-            GroupBox1.Size = new Size(470, 49);
+            GroupBox1.Padding = new Padding(4, 3, 4, 3);
+            GroupBox1.Size = new Size(548, 57);
             GroupBox1.TabIndex = 29;
             GroupBox1.TabStop = false;
             GroupBox1.Text = "Batch Quotes";
             // 
             // nudNew
             // 
-            nudNew.Location = new Point(202, 23);
+            nudNew.Location = new Point(236, 27);
+            nudNew.Margin = new Padding(4, 3, 4, 3);
             nudNew.Maximum = new decimal(new int[] { 999, 0, 0, 0 });
             nudNew.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudNew.Name = "nudNew";
-            nudNew.Size = new Size(39, 20);
+            nudNew.Size = new Size(46, 23);
             nudNew.TabIndex = 46;
             nudNew.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            nudNew.ValueChanged += nudNew_ValueChanged;
             // 
             // nudOld
             // 
-            nudOld.Location = new Point(158, 23);
+            nudOld.Location = new Point(184, 27);
+            nudOld.Margin = new Padding(4, 3, 4, 3);
             nudOld.Maximum = new decimal(new int[] { 999, 0, 0, 0 });
             nudOld.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudOld.Name = "nudOld";
-            nudOld.Size = new Size(38, 20);
+            nudOld.Size = new Size(44, 23);
             nudOld.TabIndex = 45;
             nudOld.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            nudOld.ValueChanged += nudOld_ValueChanged;
             // 
             // Label14
             // 
             Label14.AutoSize = true;
             Label14.BackColor = SystemColors.Control;
-            Label14.Cursor = Cursors.Default;
             Label14.ForeColor = SystemColors.ControlText;
-            Label14.Location = new Point(358, 10);
+            Label14.Location = new Point(418, 12);
+            Label14.Margin = new Padding(4, 0, 4, 0);
             Label14.Name = "Label14";
             Label14.RightToLeft = RightToLeft.No;
-            Label14.Size = new Size(12, 13);
+            Label14.Size = new Size(12, 15);
             Label14.TabIndex = 44;
             Label14.Text = "/";
             // 
@@ -792,12 +805,12 @@ namespace Blash
             // 
             lblVN.AutoSize = true;
             lblVN.BackColor = SystemColors.Control;
-            lblVN.Cursor = Cursors.Default;
             lblVN.ForeColor = SystemColors.ControlText;
-            lblVN.Location = new Point(369, 10);
+            lblVN.Location = new Point(430, 12);
+            lblVN.Margin = new Padding(4, 0, 4, 0);
             lblVN.Name = "lblVN";
             lblVN.RightToLeft = RightToLeft.No;
-            lblVN.Size = new Size(15, 13);
+            lblVN.Size = new Size(16, 15);
             lblVN.TabIndex = 43;
             lblVN.Text = "N";
             // 
@@ -805,12 +818,12 @@ namespace Blash
             // 
             lblVO.AutoSize = true;
             lblVO.BackColor = SystemColors.Control;
-            lblVO.Cursor = Cursors.Default;
             lblVO.ForeColor = SystemColors.ControlText;
-            lblVO.Location = new Point(345, 10);
+            lblVO.Location = new Point(402, 12);
+            lblVO.Margin = new Padding(4, 0, 4, 0);
             lblVO.Name = "lblVO";
             lblVO.RightToLeft = RightToLeft.No;
-            lblVO.Size = new Size(15, 13);
+            lblVO.Size = new Size(16, 15);
             lblVO.TabIndex = 42;
             lblVO.Text = "O";
             // 
@@ -818,12 +831,12 @@ namespace Blash
             // 
             Label11.AutoSize = true;
             Label11.BackColor = SystemColors.Control;
-            Label11.Cursor = Cursors.Default;
             Label11.ForeColor = SystemColors.ControlText;
-            Label11.Location = new Point(290, 10);
+            Label11.Location = new Point(338, 12);
+            Label11.Margin = new Padding(4, 0, 4, 0);
             Label11.Name = "Label11";
             Label11.RightToLeft = RightToLeft.No;
-            Label11.Size = new Size(12, 13);
+            Label11.Size = new Size(12, 15);
             Label11.TabIndex = 41;
             Label11.Text = "/";
             // 
@@ -831,12 +844,12 @@ namespace Blash
             // 
             lblPN.AutoSize = true;
             lblPN.BackColor = SystemColors.Control;
-            lblPN.Cursor = Cursors.Default;
             lblPN.ForeColor = SystemColors.ControlText;
-            lblPN.Location = new Point(301, 10);
+            lblPN.Location = new Point(351, 12);
+            lblPN.Margin = new Padding(4, 0, 4, 0);
             lblPN.Name = "lblPN";
             lblPN.RightToLeft = RightToLeft.No;
-            lblPN.Size = new Size(15, 13);
+            lblPN.Size = new Size(16, 15);
             lblPN.TabIndex = 40;
             lblPN.Text = "N";
             // 
@@ -844,12 +857,12 @@ namespace Blash
             // 
             lblPO.AutoSize = true;
             lblPO.BackColor = SystemColors.Control;
-            lblPO.Cursor = Cursors.Default;
             lblPO.ForeColor = SystemColors.ControlText;
-            lblPO.Location = new Point(272, 10);
+            lblPO.Location = new Point(317, 12);
+            lblPO.Margin = new Padding(4, 0, 4, 0);
             lblPO.Name = "lblPO";
             lblPO.RightToLeft = RightToLeft.No;
-            lblPO.Size = new Size(15, 13);
+            lblPO.Size = new Size(16, 15);
             lblPO.TabIndex = 39;
             lblPO.Text = "O";
             // 
@@ -857,12 +870,12 @@ namespace Blash
             // 
             Label10.AutoSize = true;
             Label10.BackColor = SystemColors.Control;
-            Label10.Cursor = Cursors.Default;
             Label10.ForeColor = SystemColors.ControlText;
-            Label10.Location = new Point(189, 10);
+            Label10.Location = new Point(220, 12);
+            Label10.Margin = new Padding(4, 0, 4, 0);
             Label10.Name = "Label10";
             Label10.RightToLeft = RightToLeft.No;
-            Label10.Size = new Size(12, 13);
+            Label10.Size = new Size(12, 15);
             Label10.TabIndex = 38;
             Label10.Text = "/";
             // 
@@ -872,35 +885,37 @@ namespace Blash
             chkPrice.BackColor = SystemColors.Control;
             chkPrice.Checked = true;
             chkPrice.CheckState = CheckState.Checked;
-            chkPrice.Cursor = Cursors.Default;
             chkPrice.ForeColor = SystemColors.ControlText;
-            chkPrice.Location = new Point(256, 25);
+            chkPrice.Location = new Point(299, 29);
+            chkPrice.Margin = new Padding(4, 3, 4, 3);
             chkPrice.Name = "chkPrice";
             chkPrice.RightToLeft = RightToLeft.No;
-            chkPrice.Size = new Size(66, 17);
+            chkPrice.Size = new Size(68, 19);
             chkPrice.TabIndex = 37;
             chkPrice.Text = "To Price";
             chkPrice.UseVisualStyleBackColor = false;
+            chkPrice.CheckedChanged += chkPrice_CheckedChanged;
             // 
             // dtpBatchDate
             // 
             dtpBatchDate.CustomFormat = "MM/dd/yyyy (ddd)";
             dtpBatchDate.Format = DateTimePickerFormat.Custom;
-            dtpBatchDate.Location = new Point(16, 18);
+            dtpBatchDate.Location = new Point(19, 21);
+            dtpBatchDate.Margin = new Padding(4, 3, 4, 3);
             dtpBatchDate.Name = "dtpBatchDate";
-            dtpBatchDate.Size = new Size(117, 20);
+            dtpBatchDate.Size = new Size(136, 23);
             dtpBatchDate.TabIndex = 36;
             // 
             // Label9
             // 
             Label9.AutoSize = true;
             Label9.BackColor = SystemColors.Control;
-            Label9.Cursor = Cursors.Default;
             Label9.ForeColor = SystemColors.ControlText;
-            Label9.Location = new Point(206, 10);
+            Label9.Location = new Point(240, 12);
+            Label9.Margin = new Padding(4, 0, 4, 0);
             Label9.Name = "Label9";
             Label9.RightToLeft = RightToLeft.No;
-            Label9.Size = new Size(15, 13);
+            Label9.Size = new Size(16, 15);
             Label9.TabIndex = 35;
             Label9.Text = "N";
             // 
@@ -908,12 +923,12 @@ namespace Blash
             // 
             Label8.AutoSize = true;
             Label8.BackColor = SystemColors.Control;
-            Label8.Cursor = Cursors.Default;
             Label8.ForeColor = SystemColors.ControlText;
-            Label8.Location = new Point(169, 10);
+            Label8.Location = new Point(197, 12);
+            Label8.Margin = new Padding(4, 0, 4, 0);
             Label8.Name = "Label8";
             Label8.RightToLeft = RightToLeft.No;
-            Label8.Size = new Size(15, 13);
+            Label8.Size = new Size(16, 15);
             Label8.TabIndex = 34;
             Label8.Text = "O";
             // 
@@ -923,60 +938,77 @@ namespace Blash
             chkBatchVol.BackColor = SystemColors.Control;
             chkBatchVol.Checked = true;
             chkBatchVol.CheckState = CheckState.Checked;
-            chkBatchVol.Cursor = Cursors.Default;
             chkBatchVol.ForeColor = SystemColors.ControlText;
-            chkBatchVol.Location = new Point(326, 26);
+            chkBatchVol.Location = new Point(380, 30);
+            chkBatchVol.Margin = new Padding(4, 3, 4, 3);
             chkBatchVol.Name = "chkBatchVol";
             chkBatchVol.RightToLeft = RightToLeft.No;
-            chkBatchVol.Size = new Size(60, 17);
+            chkBatchVol.Size = new Size(61, 19);
             chkBatchVol.TabIndex = 32;
             chkBatchVol.Text = "To Vol.";
             chkBatchVol.UseVisualStyleBackColor = false;
+            chkBatchVol.CheckedChanged += chkBatchVol_CheckedChanged;
             // 
             // cmdApplyRatioBatch
             // 
             cmdApplyRatioBatch.BackColor = SystemColors.Control;
-            cmdApplyRatioBatch.Cursor = Cursors.Default;
             cmdApplyRatioBatch.ForeColor = SystemColors.ControlText;
-            cmdApplyRatioBatch.Location = new Point(395, 20);
+            cmdApplyRatioBatch.Location = new Point(461, 23);
+            cmdApplyRatioBatch.Margin = new Padding(4, 3, 4, 3);
             cmdApplyRatioBatch.Name = "cmdApplyRatioBatch";
             cmdApplyRatioBatch.RightToLeft = RightToLeft.No;
-            cmdApplyRatioBatch.Size = new Size(68, 21);
+            cmdApplyRatioBatch.Size = new Size(79, 24);
             cmdApplyRatioBatch.TabIndex = 30;
             cmdApplyRatioBatch.Text = "Appy Ratio";
             cmdApplyRatioBatch.UseVisualStyleBackColor = false;
+            cmdApplyRatioBatch.Click += cmdApplyRatioBatch_Click;
             // 
             // lblVolTotal
             // 
             lblVolTotal.AutoSize = true;
-            lblVolTotal.Location = new Point(320, 82);
+            lblVolTotal.Location = new Point(153, 95);
+            lblVolTotal.Margin = new Padding(4, 0, 4, 0);
             lblVolTotal.Name = "lblVolTotal";
-            lblVolTotal.Size = new Size(52, 13);
+            lblVolTotal.Size = new Size(55, 15);
             lblVolTotal.TabIndex = 30;
             lblVolTotal.Text = "Vol Total:";
             // 
             // txtVolTotal
             // 
-            txtVolTotal.Location = new Point(378, 79);
+            txtVolTotal.Location = new Point(221, 91);
+            txtVolTotal.Margin = new Padding(4, 3, 4, 3);
             txtVolTotal.Name = "txtVolTotal";
-            txtVolTotal.Size = new Size(74, 20);
+            txtVolTotal.Size = new Size(86, 23);
             txtVolTotal.TabIndex = 31;
             // 
             // lblCount
             // 
             lblCount.AutoSize = true;
-            lblCount.Location = new Point(13, 82);
+            lblCount.Location = new Point(15, 95);
+            lblCount.Margin = new Padding(4, 0, 4, 0);
             lblCount.Name = "lblCount";
-            lblCount.Size = new Size(14, 13);
+            lblCount.Size = new Size(14, 15);
             lblCount.TabIndex = 32;
             lblCount.Text = "#";
             // 
+            // cmdRepair
+            // 
+            cmdRepair.Location = new Point(386, 91);
+            cmdRepair.Margin = new Padding(4, 3, 4, 3);
+            cmdRepair.Name = "cmdRepair";
+            cmdRepair.Size = new Size(100, 26);
+            cmdRepair.TabIndex = 33;
+            cmdRepair.Text = "Repair Database";
+            cmdRepair.UseVisualStyleBackColor = true;
+            cmdRepair.Click += cmdRepair_Click;
+            // 
             // FData
             // 
-            AutoScaleDimensions = new SizeF(6.0f, 13.0f);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(500, 585);
+            ClientSize = new Size(583, 675);
+            Controls.Add(cmdRepair);
             Controls.Add(lblCount);
             Controls.Add(txtVolTotal);
             Controls.Add(lblVolTotal);
@@ -993,22 +1025,21 @@ namespace Blash
             Controls.Add(_optDataType_0);
             Controls.Add(lvwData);
             Controls.Add(xdrRange);
-            Cursor = Cursors.Default;
-            Icon = (Icon)resources.GetObject("$this.Icon");
             Location = new Point(3, 22);
+            Margin = new Padding(4, 3, 4, 3);
             MaximizeBox = false;
             Name = "FData";
             RightToLeft = RightToLeft.No;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Data Editor";
+            Load += FData_Load;
             fraEdit.ResumeLayout(false);
             fraEdit.PerformLayout();
             GroupBox1.ResumeLayout(false);
             GroupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudNew).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudOld).EndInit();
-            Load += new EventHandler(FData_Load);
             ResumeLayout(false);
             PerformLayout();
 
@@ -1046,5 +1077,7 @@ namespace Blash
         internal NumericUpDown nudOld;
         internal NumericUpDown nudNew;
         #endregion
+
+        internal Button cmdRepair;
     }
 }

@@ -145,7 +145,7 @@ namespace WPSNET.UI
             }
             catch (Exception ex)
             {
-                WPSAlert.Error(ex);
+                Alert.Error(ex);
             }
         }
 

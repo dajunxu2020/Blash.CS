@@ -1,5 +1,6 @@
 using System.Xml;
 using UI;
+using WPSNET.Common;
 
 namespace Blash
 {
@@ -116,7 +117,7 @@ namespace Blash
                     {
                         item = lvxPositions.Items.Add(entryNode.SelectSingleNode("Symbol").InnerText);
                         _addNodeText(item, POS_QUANTITY, entryNode.SelectSingleNode("Quantity"));
-                        MTools.AddSubItem(item, POS_COST, MTools.FmtQuote(decimal.Parse(entryNode.SelectSingleNode("Cost").InnerText)));
+                        MTools.AddSubItem(item, POS_COST, decimal.Parse(entryNode.SelectSingleNode("Cost").InnerText).QuoteFormat());
                         _addNodeText(item, POS_PRICE, entryNode.SelectSingleNode("ClosePrice"));
                         _addNodeText(item, POS_COMMISSION, entryNode.SelectSingleNode("Commission"));
 

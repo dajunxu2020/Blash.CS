@@ -391,12 +391,12 @@ namespace Blash
                     item.BackColor = Color.Pink;
                 }
                 MTools.AddSubItem(item, Index_Days, $"{(yod.ExpirationDate - DateTime.Now).TotalDays:0}");
-                MTools.AddSubItem(item, Index_Strike, MTools.FmtQuote((decimal)yod.Strike));
-                MTools.AddSubItem(item, Index_Ask, MTools.FmtQuote((decimal)yod.Ask));
-                MTools.AddSubItem(item, Index_Bid, MTools.FmtQuote((decimal)yod.Bid));
+                MTools.AddSubItem(item, Index_Strike, ((decimal)yod.Strike).QuoteFormat());
+                MTools.AddSubItem(item, Index_Ask,    ((decimal)yod.Ask).QuoteFormat());
+                MTools.AddSubItem(item, Index_Bid,    ((decimal)yod.Bid).QuoteFormat());
                 MTools.AddSubItem(item, Index_Volume, yod.Volume.ToString());
                 MTools.AddSubItem(item, Index_OpenInt, yod.OpenInt.ToString());
-                MTools.AddSubItem(item, Index_Price, MTools.FmtQuote((decimal)yod.Last));
+                MTools.AddSubItem(item, Index_Price,  ((decimal)yod.Last).QuoteFormat());
                 MTools.AddSubItem(item, Index_Value, "");
                 MTools.AddSubItem(item, Index_Cost, "");
             }

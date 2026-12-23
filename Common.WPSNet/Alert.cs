@@ -3,9 +3,9 @@ using WPSNET.UI;
  
 namespace WPSNET.Common
 {
-    public class WPSAlert
+    public class Alert
     {
-        private const string WPSNet_Title = "WPSNet";
+        public static string Alert_Title = "Program";
 
         public static DialogResult Show(
             string message,
@@ -35,48 +35,48 @@ namespace WPSNET.Common
 
         public static DialogResult Confirm(string message)
         {
-            return Show(message, $"{WPSNet_Title} - Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            return Show(message, $"{Alert_Title} - Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
         }
 
         public static DialogResult Proceed(string message)
         {
-            return Show(message, $"{WPSNet_Title} - Proceed", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
+            return Show(message, $"{Alert_Title} - Proceed", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
         }
 
         public static DialogResult Info(string message)
         {
-            return Show(message, $"{WPSNet_Title}", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return Show(message, $"{Alert_Title}", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static DialogResult Remind(string message, int countDownSeconds = 5)
         {
-            return Show(message, $"{WPSNet_Title} - Reminder", MessageBoxButtons.OK, MessageBoxIcon.Information, timeoutSeconds: countDownSeconds, timeoutResult: DialogResult.OK);
+            return Show(message, $"{Alert_Title} - Reminder", MessageBoxButtons.OK, MessageBoxIcon.Information, timeoutSeconds: countDownSeconds, timeoutResult: DialogResult.OK);
         }
 
         public static DialogResult Succeed(string message)
         {
-            return Show(message, $"{WPSNet_Title}", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return Show(message, $"{Alert_Title}", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static DialogResult Warn(string message)
         {
-            return Show(message, $"{WPSNet_Title} - Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return Show(message, $"{Alert_Title} - Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         public static DialogResult Error(Exception e)
         {
-            return Show(e.Message, $"{WPSNet_Title} - Error", MessageBoxButtons.OK, MessageBoxIcon.Error,
+            return Show(e.Message, $"{Alert_Title} - Error", MessageBoxButtons.OK, MessageBoxIcon.Error,
                 details: e.ToString());
         }
 
         public static DialogResult Error(string message)
         {
-            return Show(message, $"{WPSNet_Title} - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return Show(message, $"{Alert_Title} - Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         public static DialogResult Error(string message, Exception ex)
         {
-            return Show(message, $"{WPSNet_Title} - Error", MessageBoxButtons.OK, MessageBoxIcon.Error,
+            return Show(message, $"{Alert_Title} - Error", MessageBoxButtons.OK, MessageBoxIcon.Error,
                 details: ex.ToString(), errorMessage: ex.Message);
         }
     }

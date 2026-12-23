@@ -124,8 +124,8 @@ namespace Blash
                 items[index++] = item;
                 MTools.AddSubItem(item, ITEM3_SECTOR, dr.GetString("sector"));
                 MTools.AddSubItem(item, ITEM3_INDUSTRY, dr.GetString("industry"));
-                MTools.AddSubItem(item, ITEM3_PRICE, MTools.FmtQuote(dr.Value<decimal>("close", 0m)));
-                MTools.AddSubItem(item, ITEM3_CHANGE, MTools.FmtSignedNum(dr.Value<float>("change", 0), "0.0"));
+                MTools.AddSubItem(item, ITEM3_PRICE, dr.Value<decimal>("close", 0m).QuoteFormat());
+                MTools.AddSubItem(item, ITEM3_CHANGE, dr.GetFloat("change").SignedFormat("0.0"));
                 MBlash.SetItemEarnDateColor(item, dr);
             }
             lvwProfile.Items.AddRange(items);
@@ -136,11 +136,11 @@ namespace Blash
             {
                 var item = new ListViewItem(dr.GetString("stock"));
                 items[index++] = item;
-                MTools.AddSubItem(item, ITEM1_MONTH, dr.Value<int>("currenttrend20d", 0).ToString());
-                MTools.AddSubItem(item, ITEM1_WEEK, dr.Value<int>("currenttrend05d", 0).ToString());
-                MTools.AddSubItem(item, ITEM1_TD, dr.Value<float>("currenttrend01d", 0f).ToString("0"));
+                MTools.AddSubItem(item, ITEM1_MONTH, dr.GetInt("currenttrend20d").ToString());
+                MTools.AddSubItem(item, ITEM1_WEEK, dr.GetInt("currenttrend05d").ToString());
+                MTools.AddSubItem(item, ITEM1_TD, dr.GetInt("currenttrend01d").ToString("0"));
                 MTools.AddSubItem(item, ITEM1_ENERGY, dr.Value<float>("energyRatio", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, ITEM1_ENGERY30m, dr.Value<float>("energy30m", 0f).ToString("0.0"));
+                MTools.AddSubItem(item, ITEM1_ENGERY30m, dr.GetInt("energy30m").ToString("0"));
                 MTools.AddSubItem(item, ITEM1_ENGERY20m, dr.Value<float>("energy20m", 0f).ToString("0.0"));
                 MTools.AddSubItem(item, ITEM1_RSI, dr.IsNull("rsi") ? "" : dr.Value<float>("rsi", 0f).ToString("0"));
                 MTools.AddSubItem(item, ITEM1_EDATE, dr.Value<DateTime>("earndate", default) == default
@@ -157,11 +157,11 @@ namespace Blash
                 items[index++] = item;
                 MTools.AddSubItem(item, ITEM2_RET20, dr.Value<float>("return20", 0f).ToString("0.0"));
                 MTools.AddSubItem(item, ITEM2_RET05, dr.Value<float>("return05", 0f).ToString("0.0"));
-                MTools.AddSubItem(item, ITEM2_TARGET, dr.IsNull("target") ? "" : dr.Value<float>("target", 0f).ToString("0"));
+                MTools.AddSubItem(item, ITEM2_TARGET, dr.IsNull("target") ? "" : dr.Value<double>("target", 0).ToString("0"));
                 MTools.AddSubItem(item, ITEM2_MSN, dr.GetString("msn_ratings"));
 
-                var vol = dr.Value<long>("volume", 0);
-                var volAvg = dr.Value<long>("volavg", 0);
+                var vol = dr.GetInt("volume");
+                var volAvg = dr.GetInt("volavg");
                 MTools.AddSubItem(item, ITEM2_VOLCH, vol > 0 && volAvg > 0
                     ? (vol / (double)volAvg).ToString("0.0") : "0.0");
 
@@ -513,7 +513,7 @@ namespace Blash
                 case 0: // collect data
                     {
                         var lastDate = MBlash.Calendar.MaxHistoryDate();
-                        if (MessageBox.Show($"Are you sure to download {MTools.FmtDate(lastDate)} data?\n(make sure to log in IB)",
+                        if (MessageBox.Show($"Are you sure to download {lastDate.Format()} data?\n(make sure to log in IB)",
                                 Text, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                         MasterDB.DownloadData(lastDate, false);
                         break;

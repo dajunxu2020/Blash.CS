@@ -460,7 +460,7 @@ namespace Blash
         {
             if (nudQuantity.Value > 0m & nudLimit.Value > 0m)
             {
-                lblCost.Text = "$" + MTools.FmtQuote(nudLimit.Value * nudQuantity.Value);
+                lblCost.Text = "$" + (nudLimit.Value * nudQuantity.Value).QuoteFormat();
             }
             else
             {

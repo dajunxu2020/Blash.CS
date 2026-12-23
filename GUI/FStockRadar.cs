@@ -127,12 +127,12 @@ namespace Blash
 
             var item = new ListViewItem(dr.GetString("stock"));
             item.UseItemStyleForSubItems = false;
-            MTools.AddSubItem(item, SCANNER_LAST, MTools.FmtQuote(dr.Value<decimal>("close", 0m)));
-            MTools.AddSubItem(item, SCANNER_BID, MTools.FmtQuote(dr.Value<decimal>("close", 0m)));
-            MTools.AddSubItem(item, SCANNER_ASK, MTools.FmtQuote(dr.Value<decimal>("close", 0m)));
-            MTools.AddSubItem(item, SCANNER_OPEN, MTools.FmtQuote(dr.Value<decimal>("open", 0m)));
-            MTools.AddSubItem(item, SCANNER_HIGH, MTools.FmtQuote(dr.Value<decimal>("high", 0m)));
-            MTools.AddSubItem(item, SCANNER_LOW, MTools.FmtQuote(dr.Value<decimal>("low", 0m)));
+            MTools.AddSubItem(item, SCANNER_LAST, dr.Value<decimal>("close", 0m).QuoteFormat());
+            MTools.AddSubItem(item, SCANNER_BID,  dr.Value<decimal>("close", 0m).QuoteFormat());
+            MTools.AddSubItem(item, SCANNER_ASK,  dr.Value<decimal>("close", 0m).QuoteFormat());
+            MTools.AddSubItem(item, SCANNER_OPEN, dr.Value<decimal>("open", 0m).QuoteFormat());
+            MTools.AddSubItem(item, SCANNER_HIGH, dr.Value<decimal>("high", 0m).QuoteFormat());
+            MTools.AddSubItem(item, SCANNER_LOW,  dr.Value<decimal>("low", 0m).QuoteFormat());
             MTools.AddSubItem(item, SCANNER_VOLUME, dr.GetString("volume"));
             MTools.AddSubItem(item, SCANNER_BAR, $"{dr.Value<float>("barsize01d", 0f) * 100:0.0}");
             MTools.AddSubItem(item, SCANNER_SECTOR, dr.GetString("sector"));

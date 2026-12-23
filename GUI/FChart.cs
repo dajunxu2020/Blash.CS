@@ -26,6 +26,8 @@ namespace Blash
         private Size m_CompactSize;
         private Size m_NormalSize;
 
+        private bool _initialized = false;
+
         private float m_Percent = 0.005f;
         private SortedList<float, PriceLevel> m_PriceLevels = null;
         private float m_VWap = 0f;
@@ -179,8 +181,8 @@ namespace Blash
             xscStock.SimpleMode = m_Security.EvenVolume;
 
             var dr = MasterDB.GetSecurityProps(m_Security.Symbol);
-            long avgvol = dr.Value<long>("volavg", 0L);
-            m_VWap = dr.Value<float>("wap", 0f);
+            int avgvol = dr.GetInt("volavg");
+            m_VWap = dr.GetFloat("wap");
             xscStock.SetVWap(m_VWap, avgvol, false);
 
         }
@@ -361,7 +363,7 @@ namespace Blash
             if (quote.T.TimeOfDay < m_Calendar.AfterMarketClose)
             {
                 xscStock.AddTick(quote);
-                Text = $"{m_Security.Symbol}: {MTools.FmtQuote((decimal)quote.C)} [{quote.T:HH:mm:ss}] {m_Security.Name} ({quote.T.WBMDate()})";
+                Text = $"{m_Security.Symbol}: {((decimal)quote.C).QuoteFormat()} [{quote.T:HH:mm:ss}] {m_Security.Name} ({quote.T.WBMDate()})";
 
                 if (chkDPL.Checked)
                 {
@@ -498,7 +500,7 @@ namespace Blash
 
             xscStock.Refresh();
 
-            Text = $"{m_Security.Symbol}: {MTools.FmtQuote((decimal)LastQuote.C)} ";
+            Text = $"{m_Security.Symbol}: {((decimal)LastQuote.C).QuoteFormat()} ";
 
             if (LastQuote.T.Date < m_Calendar.MaxHistoryDate())
             {
@@ -625,6 +627,8 @@ namespace Blash
 
         private void _setupUiMode(bool NormalMode)
         {
+            if (!_initialized) return;
+
             foreach (RadioButton rb in optIntra) rb.Visible = NormalMode;
             foreach (RadioButton rb in optDays) rb.Visible = NormalMode;
             _setupDays(!NormalMode);
@@ -768,10 +772,13 @@ namespace Blash
             _setupStyles();
             _setupLimits();
 
+            _initialized = true;
+
         }
 
         private void FChart_Load(object eventSender, EventArgs eventArgs)
         {
+            _initControls();
 
             cmdInfo.ContextMenuStrip = MBlash.g_BlashWin.msContextPopup;
             // xscStock.QuoteLimit = 60

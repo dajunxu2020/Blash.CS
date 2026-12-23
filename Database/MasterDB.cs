@@ -22,7 +22,7 @@ namespace Blash
         private static DataFile m_DataFile = new DataFile();
         private static string m_DataSource = "";
 
-        private const string CONNECT_STR = "Provider=Microsoft.Jet.OLEDB.4.0;Mode=ReadWrite;File Name=";
+        private const string CONNECT_STR = "Provider=Microsoft.ACE.OLEDB.16.0;Mode=ReadWrite;File Name=";
 
         private static void _setFieldTypes()
         {
@@ -1620,7 +1620,7 @@ namespace Blash
 
             foreach (DataRow dr in m_SecurityTable.Rows)
             {
-                if ((DateTime)MTools.GetItemValue(dr["dailyend"], DateTime.MinValue) < lastDate)
+                if (dr.GetDate("dailyend") < lastDate)
                 {
                     pa.ProgressMon.SetMsg($"Downloading daily quotes for {dr["stock"]}...");
                     var quotes = dp.GetHistoryQuotes(dr.GetString("stock"), false,
@@ -1741,7 +1741,7 @@ namespace Blash
                 int dailyCount = 0;
                 bool dailyDownloaded, intraDownloaded, pRateDownloaded = true, weeklyDownloaded = true, keystatsDownloaded = true;
 
-                var dailyEnd = (DateTime)MTools.GetItemValue(dr["dailyend"], DateTime.MinValue);
+                var dailyEnd = dr.GetDate("dailyend");
                 if (dailyEnd < lastDate)
                 {
                     dailyDownloaded = false;
@@ -1759,14 +1759,14 @@ namespace Blash
                 if (!dailyDownloaded)
                 { dailydownMsg += $"{dr["stock"]},"; pa.ProgressMon.LogMsg($"Missing daily data: {dr["stock"]}"); }
 
-                var intraEnd = (DateTime)MTools.GetItemValue(dr["intraend"], DateTime.MinValue);
+                var intraEnd = dr.GetDate("intraend");
                 DateTime begDate, endDate;
                 if (intraEnd < lastDate)
                 {
                     intraDownloaded = false;
                     begDate = MBlash.Calendar.GetMaxDayBefore(DateTime.Now, 250U);
                     begDate = MBlash.Calendar.GetMinDayAfter(
-                        ((DateTime)MTools.GetItemValue(dr["intraend"], begDate)).AddDays(1d));
+                        dr.Value<DateTime>("intraend", begDate).AddDays(1d));
                     endDate = MBlash.Calendar.GetMinDayAfter(begDate, 10U);
                     endDate = endDate < lastDate ? endDate : lastDate;
                     pa.ProgressMon.SetMsg($"Downloading intra quotes for '{dr["stock"]}' from {begDate:MM/dd} to {endDate:MM/dd}");
@@ -1782,17 +1782,17 @@ namespace Blash
                 if (!intraDownloaded)
                 { intradownMsg += $"{dr["stock"]},"; pa.ProgressMon.LogMsg($"Missing intra data: {dr["stock"]}"); }
 
-                var intraDate = (DateTime)MTools.GetItemValue(dr["intra_date"], DateTime.MinValue);
+                var intraDate = dr.GetDate("intra_date");
                 if (intraDate < lastDate && dailyDownloaded && intraDownloaded)
                 {
                     pa.ProgressMon.SetMsg($"Updating intra data for '{dr["stock"]}'");
-                    begDate = (DateTime)MTools.GetItemValue(dr["intra_date"], MBlash.Calendar.MinDate);
+                    begDate = dr.Value<DateTime>("intra_date", MBlash.Calendar.MinDate);
                     if (begDate > MBlash.Calendar.MinDate) begDate = begDate.AddDays(1d);
                     if (UpdateSecurityIntraData(dr.GetString("stock"), begDate))
                     { dr["intra_date"] = lastDate; UpdateFields(dr, "intra_date"); }
                 }
 
-                var statDate = (DateTime)MTools.GetItemValue(dr["stat_date"], DateTime.MinValue);
+                var statDate = dr.GetDate("stat_date");
                 if (statDate < lastDate && dailyDownloaded && intraDownloaded)
                 {
                     pa.ProgressMon.SetMsg($"Updating '{dr["stock"]}' to {lastDate:MMM d, yyyy} ({dailyCount} days)");
@@ -1807,13 +1807,13 @@ namespace Blash
                 if (!weeklyDownloaded)
                 { otherdownMsg += $"{dr["stock"]},"; pa.ProgressMon.LogMsg($"Failed to update weekly data: {dr["stock"]}"); }
 
-                var statDate2 = (DateTime)MTools.GetItemValue(dr["stat_date"], DateTime.MinValue);
-                var intraDate2 = (DateTime)MTools.GetItemValue(dr["intra_date"], DateTime.MinValue);
+                var statDate2 = dr.GetDate("stat_date");
+                var intraDate2 = dr.GetDate("intra_date");
                 if (intraDownloaded && dailyDownloaded && pRateDownloaded && weeklyDownloaded && keystatsDownloaded &&
                     statDate2 == lastDate && intraDate2 == lastDate)
                 {
                     updateCount++;
-                    var compactDate = (DateTime)MTools.GetItemValue(dr["compact_date"], DateTime.MinValue);
+                    var compactDate = dr.GetDate("compact_date");
                     if ((lastDate - compactDate).TotalDays > 90 && lastDate.DayOfWeek == DayOfWeek.Wednesday)
                     {
                         pa.ProgressMon.SetMsg($"Compacting database for '{dr["stock"]}'");
@@ -2065,7 +2065,7 @@ namespace Blash
                     else break;
                 } while (index < dt.Rows.Count);
 
-                pa.ProgressMon.SetMsg($"Downloading quotes from {MTools.FmtDate(begDate)} to {MTools.FmtDate(endDate)}", levelIndex);
+                pa.ProgressMon.SetMsg($"Downloading quotes from {begDate.Format()} to {endDate.Format()}", levelIndex);
                 var quotes = dp.GetHistoryQuotes(symbol, intraday, begDate, endDate);
 
                 if (quotes is null)
@@ -2118,7 +2118,7 @@ namespace Blash
 
             foreach (DataRow dr in m_SecurityTable.Rows)
             {
-                var intraEnd = (DateTime)MTools.GetItemValue(dr["intraend"], DateTime.MinValue);
+                var intraEnd = dr.GetDate("intraend");
                 if ((dateCheck && intraEnd >= endDate0) || dr.GetInt("industry_num") < MBlash.INTRADAY_INDUSTRY)
                 {
                     updateCount++;
@@ -2251,7 +2251,7 @@ namespace Blash
             File.Copy(DataJetDB.GetTemplatePath(false, largeDb > 0), dbPath);
             MBlash.JetDbExt.LinkTable(dbPath, "tblMarketDates", $";DATABASE={DataSource}", null);
             int retVal = DataSites.SaveQuotes(symbol, false, quotes);
-            MBlash.g_Log.WriteMsg($"Added {symbol.Quote1()} with {quotes.Count} quotes from {MTools.FmtDate(quotes[quotes.Count - 1].T)} to {MTools.FmtDate(quotes[0].T)}");
+            MBlash.g_Log.WriteMsg($"Added {symbol.Quote1()} with {quotes.Count} quotes from {quotes[quotes.Count - 1].T.Format()} to {quotes[0].T.Format()}");
             return retVal;
         }
 
@@ -2275,7 +2275,7 @@ namespace Blash
             File.Copy(MBlash.g_Config.GetString("System", "SecurityBoeingVip"), dbPath);
             MBlash.JetDbExt.LinkTable(dbPath, "tblMarketDates", $";DATABASE={DataSource}", null);
             int retVal = DataSites.SaveQuotes(symbol, false, quotes);
-            MBlash.g_Log.WriteMsg($"Added {symbol.Quote1()} with {quotes.Count} quotes from {MTools.FmtDate(quotes[quotes.Count - 1].T)} to {MTools.FmtDate(quotes[0].T)}");
+            MBlash.g_Log.WriteMsg($"Added {symbol.Quote1()} with {quotes.Count} quotes from {quotes[quotes.Count - 1].T.Format()} to {quotes[0].T.Format()}");
             UpdateSecurityDaily(symbol, false);
             return retVal;
         }
@@ -2289,7 +2289,7 @@ namespace Blash
                 MBlash.g_DataJetDb.DeleteQuotes(symbol, intraday, begDate, endDate);
                 int savedCount = DataSites.SaveQuotes(symbol, intraday, quotes);
                 UpdateSecurityDaily(symbol, true);
-                MBlash.g_Log.WriteMsg($"Re-downloaded {savedCount} quotes starting {MTools.FmtDate(quotes.Statistics.MinTime)} for '{symbol}'");
+                MBlash.g_Log.WriteMsg($"Re-downloaded {savedCount} quotes starting {quotes.Statistics.MinTime.Format()} for '{symbol}'");
                 return savedCount;
             }
             return 0;

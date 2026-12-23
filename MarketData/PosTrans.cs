@@ -203,8 +203,8 @@ namespace Blash
 
                     var buyItem  = m_Items[buyDt];
                     var sellItem = m_Items[sellDt];
-                    sb.AppendLine($"${MTools.FmtQuote((decimal)(buyItem.Price  * matchedShares))}");
-                    sb.AppendLine($"${MTools.FmtQuote((decimal)(sellItem.Price * matchedShares))}");
+                    sb.AppendLine($"${((decimal)(buyItem.Price  * matchedShares)).QuoteFormat()}");
+                    sb.AppendLine($"${((decimal)(sellItem.Price * matchedShares)).QuoteFormat()}");
                     sb.AppendLine("^");
                 }
 

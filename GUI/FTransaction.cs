@@ -82,9 +82,9 @@ namespace Blash
 
             dtpTransaction.Value = actionDate;
             txtSymbol.Text       = symbol;
-            txtPrice.Text        = MTools.FmtQuote((decimal)price);
+            txtPrice.Text        = ((decimal)price).QuoteFormat();
             nudShares.Value      = shares;
-            txtFees.Text         = MTools.FmtQuote(fees);
+            txtFees.Text         = ((decimal)fees).QuoteFormat();
 
             if (action == ActionTypes.Buy)
                 optActionBuy.Checked = true;
@@ -111,7 +111,7 @@ namespace Blash
                         retVal = 5f + (shares - 500) * 0.005f;
                     break;
             }
-            txtFees.Text = retVal == 0f ? null : MTools.FmtQuote((decimal)retVal);
+            txtFees.Text = retVal == 0f ? null : ((decimal)retVal).QuoteFormat();
         }
 
         private void cmdPaste_Click(object sender, EventArgs e)
@@ -137,7 +137,7 @@ namespace Blash
                 txtSymbol.Text  = m.Groups[4].Value.Trim().ToUpper();
                 txtPrice.Text   = m.Groups[5].Value;
                 double netAmt   = double.Parse(txtPrice.Text) * sign * (double)nudShares.Value - double.Parse(m.Groups[6].Value);
-                txtFees.Text    = MTools.FmtQuote((decimal)netAmt);
+                txtFees.Text    = ((decimal)netAmt).QuoteFormat();
             }
             else
             {

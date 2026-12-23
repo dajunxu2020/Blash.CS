@@ -125,11 +125,11 @@ namespace WPSNET.Common
             }
             else if (e.Cancelled)
             {
-                WPSAlert.Info($"Job was canceled");
+                Alert.Info($"Job was canceled");
             }
             else if (e.Error != null)
             {
-                WPSAlert.Error($"Actual time spent was {duration / 1000:0.00}s Ticks {ticks}, previous average time is {avgDuration:0.00}s", e.Error);
+                Alert.Error($"Actual time spent was {duration / 1000:0.00}s Ticks {ticks}, previous average time is {avgDuration:0.00}s", e.Error);
             }
             try
             {

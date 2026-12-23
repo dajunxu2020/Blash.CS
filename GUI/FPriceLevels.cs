@@ -1,8 +1,5 @@
-using System.Collections.Generic;
-using System.Drawing;
-using System.Windows.Forms;
-using DBExt;
 using Stock;
+using WPSNET.Common;
 
 namespace Blash
 {
@@ -79,7 +76,7 @@ namespace Blash
                 if (pl.LevelData.Length > 1)
                 {
                     MTools.AddSubItem(item, LEVELS_WEIGHT, pl.LevelData.Length.ToString());
-                    MTools.AddSubItem(item, LEVELS_GAP, MTools.FmtQuote((decimal)pl.Accuracy));
+                    MTools.AddSubItem(item, LEVELS_GAP, ((decimal)pl.Accuracy).QuoteFormat());
                 }
                 else
                 {
@@ -91,14 +88,14 @@ namespace Blash
                 {
                     int index = LEVELS_BASE + m_PeriodMap[pl.LevelData[i].Period] - m_PeriodBase;
                     float fibVal = Fibonacci.Level(pl.LevelData[i].FibLevel);
-                    MTools.AddSubItem(item, index, $"{fibVal,6:0.0%} : {MTools.FmtQuote((decimal)pl.LevelData[i].Price),-6}");
+                    MTools.AddSubItem(item, index, $"{fibVal,6:0.0%} : {((decimal)pl.LevelData[i].Price).QuoteFormat(),-6}");
                 }
 
                 if (lastVal == 0f) lastVal = pl.AvgPrice;
-                MTools.AddSubItem(item, LEVELS_DELTA, MTools.FmtQuote((decimal)(lastVal - pl.AvgPrice)));
+                MTools.AddSubItem(item, LEVELS_DELTA, ((decimal)(lastVal - pl.AvgPrice)).QuoteFormat());
                 lastVal = pl.AvgPrice;
-                MTools.AddSubItem(item, LEVELS_DIFF, MTools.FmtSignedNum(pl.AvgPrice - quote.C, "0.00"));
-                MTools.AddSubItem(item, LEVELS_PERCENT, MTools.FmtSignedNum(pl.AvgPrice / quote.C - 1, "0.0%"));
+                MTools.AddSubItem(item, LEVELS_DIFF, (pl.AvgPrice - quote.C).SignedFormat("0.00"));
+                MTools.AddSubItem(item, LEVELS_PERCENT, (pl.AvgPrice / quote.C - 1).SignedFormat("0.0%"));
             }
 
             int hiIndex = 0, loIndex = 0, hhIndex = 0, llIndex = 0;
