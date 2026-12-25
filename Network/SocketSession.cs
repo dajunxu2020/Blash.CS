@@ -810,7 +810,7 @@ namespace Blash
 
         private TimeFrameValue _getTransformFreq(TimeFrameValue freq, Dictionary<string, object> col)
         {
-            if (MBlash.IsIntradayTimeFrame(freq) ||
+            if (freq.IsIntraday() ||
                 (TimeFrame)freq == TimeFrame.Day  ||
                 !col.ContainsKey("Transform"))
                 return freq;

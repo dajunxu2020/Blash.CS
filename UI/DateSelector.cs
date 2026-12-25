@@ -26,13 +26,9 @@
 
         public DateSelector()
         {
-            // This call is required by the Windows Form Designer.
             InitializeComponent();
             dtpDate = _dtpDate;
             _dtpDate.Name = "dtpDate";
-            //Value = _value;
-
-            // Add any initialization after the InitializeComponent() call.
         }
 
         public void SetActiveDates(DateTime[] Dates, HScrollBar Scrollbar, int ScrollMinimum)

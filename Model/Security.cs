@@ -166,13 +166,13 @@ namespace Blash
                 else _cacheHistoryQuotes(cacheMode, quotes);
             }
 
-            cacheProcessor.Invoke(m_SecurityInfo.Symbol, MBlash.IsIntradayTimeFrame(freq));
+            cacheProcessor.Invoke(m_SecurityInfo.Symbol, freq.IsIntraday());
         }
 
         public static Cache TimeframeToCacheMode(TimeFrameValue freq)
         {
             if ((TimeFrame)freq == TimeFrame.Tick)  return Cache.Live;
-            if (MBlash.IsIntradayTimeFrame(freq))   return Cache.Intraday;
+            if (freq.IsIntraday())   return Cache.Intraday;
             return Cache.Day;
         }
 
@@ -222,7 +222,7 @@ namespace Blash
                 if (quotes != null && quotes.Count > 0)
                 {
                     _cacheHistoryQuotes(cacheMode, quotes);
-                    cacheProcessor.Invoke(m_SecurityInfo.Symbol, MBlash.IsIntradayTimeFrame(freq));
+                    cacheProcessor.Invoke(m_SecurityInfo.Symbol, freq.IsIntraday());
                 }
             }
         }
@@ -261,7 +261,7 @@ namespace Blash
         private bool _isFreqIncluded(TimeFrameValue freq)
         {
             if ((TimeFrame)m_CacheFreq == TimeFrame.Nil) return false;
-            if (MBlash.IsIntradayTimeFrame(freq)) return (int)freq <= (int)m_CacheFreq;
+            if (freq.IsIntraday()) return (int)freq <= (int)m_CacheFreq;
             return false;
         }
 

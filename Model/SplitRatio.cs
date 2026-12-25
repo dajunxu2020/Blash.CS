@@ -43,8 +43,8 @@ namespace Blash
             m_RatioCount++;
             m_Ratios = new RatioEntry[m_RatioCount];
 
-            long topInt = 1L;
-            long botInt = 1L;
+            int topInt = 1;
+            int botInt = 1;
 
             m_Ratios[m_RatioCount - 1].EndDate = DateTime.MaxValue;
             m_Ratios[m_RatioCount - 1].Ratio   = 1f;
@@ -54,8 +54,8 @@ namespace Blash
             for (int i = m_RatioCount - 1; i >= 1; i--)
             {
                 var dr = dt.Rows[r];
-                topInt *= dr.Value<long>("oldint", 1L);
-                botInt *= dr.Value<long>("newint", 1L);
+                topInt *= dr.Value<Int16>("oldint", 1);
+                botInt *= dr.Value<Int16>("newint", 1);
                 m_Ratios[i].BegDate     = dr.Value<DateTime>("date", default);
                 m_Ratios[i - 1].EndDate = MBlash.Calendar.NumToDate(dr.GetInt("number") - 1);
                 m_Ratios[i - 1].Ratio   = (float)(topInt / (double)botInt);

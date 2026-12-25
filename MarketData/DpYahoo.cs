@@ -452,7 +452,7 @@ namespace Blash
                     quote.SetH(float.Parse(node.ChildNodes[2].InnerText));
                     quote.SetL(float.Parse(node.ChildNodes[3].InnerText));
                     quote.SetC(float.Parse(node.ChildNodes[4].InnerText));
-                    quote.SetV(long.Parse(node.ChildNodes[6].InnerText) / 100);
+                    quote.SetV(long.Parse(node.ChildNodes[6].InnerText, NumberStyles.AllowThousands, CultureInfo.InvariantCulture) / 100);
                     Quotes.AddQuote(quote);
                 }
                 catch { }

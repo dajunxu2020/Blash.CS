@@ -586,11 +586,13 @@ namespace Blash
                 return;
             }
 
-            if (MTools.ParseNum(posItem.SubItems[POS_SHARES].Text) == 0f)
+           
+            if (!float.TryParse(posItem.SubItems[POS_SHARES].Text, out float shares) || shares == 0f)
             {
                 MessageBox.Show("Please select an open position.");
                 return;
             }
+
 
             string symbol = posItem.SubItems[POS_NAME].Text;
             int posId = int.Parse(posItem.Text);
@@ -639,8 +641,8 @@ namespace Blash
 
             foreach (ListViewItem item in lvxPositions.Items)
             {
-                if (item.SubItems[POS_NAME].Text == symbol && MTools.ParseNum(item.SubItems[POS_SHARES].Text) != 0f)
-                    MasterDB.UpdatePosition(int.Parse(item.Text));
+                if (item.SubItems[POS_NAME].Text == symbol && float.TryParse(item.SubItems[POS_SHARES].Text, out float shares) && shares != 0f)
+                    MasterDB.UpdatePosition(int.Parse(item.Text)); 
             }
 
             _setupPositions();

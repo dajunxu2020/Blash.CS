@@ -22,7 +22,9 @@ namespace Blash
         private static DataFile m_DataFile = new DataFile();
         private static string m_DataSource = "";
 
-        private const string CONNECT_STR = "Provider=Microsoft.ACE.OLEDB.16.0;Mode=ReadWrite;File Name=";
+        //private const string CONNECT_STR = "Provider=Microsoft.ACE.OLEDB.16.0;Mode=ReadWrite;File Name=";
+        private const string CONNECT_STR = "Provider=Microsoft.ACE.OLEDB.16.0;Mode=ReadWrite;Data Source=";
+
 
         private static void _setFieldTypes()
         {
@@ -106,7 +108,8 @@ namespace Blash
         public static void Connect()
         {
             m_DBConn = new OleDbConnection();
-            m_DBConn.ConnectionString = CONNECT_STR + MBlash.g_Config.GetString("System", "DB");
+            //m_DBConn.ConnectionString = CONNECT_STR + MBlash.g_Config.GetString("System", "DB");
+            m_DBConn.ConnectionString = CONNECT_STR + MBlash.g_Config.GetString("System", "Database");
             m_DBConn.Open();
             m_DataSource = m_DBConn.DataSource;
             m_SecurityTable = new DataTable();
@@ -1984,7 +1987,7 @@ namespace Blash
         public static DateTime GetLastCheckingDate() =>
             (DateTime)GetDataRow("SELECT MIN(validation_date) as min_date FROM tblStocks WHERE id<30000;")["min_date"];
 
-        public static float GetLastPrice(string symbol) => (float)GetSecurityData(symbol)["last"];
+        public static float GetLastPrice(string symbol) => GetSecurityData(symbol).GetFloat("last");
 
         public class ReturnValue
         {

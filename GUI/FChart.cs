@@ -1,4 +1,5 @@
-﻿using Stock;
+using Stock;
+using UI;
 using WPSNET.Common;
 
 namespace Blash
@@ -7,21 +8,17 @@ namespace Blash
     internal partial class FChart : Form, IStockWin
     {
 
-        private bool m_Init;
+        private bool _loading;
         private Blash.Security m_Security;
         private MarketCalendar m_Calendar;
-        // Private m_DateCount As Integer
         private DateTime[] m_Dates;
         private bool m_DatesLoaded;
-        private const int Max_Selections = 6;
 
         private Control[] optDays = new Control[7];
         private Control[] optIntra = new Control[7];
 
         private DateTime m_BegDate = default;
 
-
-        private int m_DateIndex;
 
         private Size m_CompactSize;
         private Size m_NormalSize;
@@ -32,34 +29,9 @@ namespace Blash
         private SortedList<float, PriceLevel> m_PriceLevels = null;
         private float m_VWap = 0f;
 
-        private delegate void _SnapshotInvoker(QuoteSeries Quotes);
-        private delegate void _TickInvoker(Blash.TickQuotes tq);
-        private delegate void _DrawChartInvoker();
 
-        private Blash.StreamerQuotesHandler m_StreamerHandler;
-
-        protected override void WndProc(ref Message m)
-        {
-            const int WM_NCLBUTTONDBLCLK = 0xA3;
-            if (m.Msg == WM_NCLBUTTONDBLCLK)
-            {
-                if (MdiParent is null)
-                {
-                    ShowInTaskbar = false;
-                    MdiParent = MBlash.g_BlashWin;
-                }
-                else
-                {
-                    ShowInTaskbar = true;
-                    MdiParent = null;
-                }
-            }
-            else
-            {
-                base.WndProc(ref m);
-            }
-        }
-
+        private Blash.StreamerQuotesHandler m_StreamerHandler; 
+  
         public void SetPriceLevels(SortedList<float, PriceLevel> sl)
         {
             m_PriceLevels = sl;
@@ -81,7 +53,6 @@ namespace Blash
             }
             set
             {
-                _initSecurityInfo(value);
                 MBlash.ActiveStreamer().Subscribe(value);
                 OpenChart(value, TimeFrame.Day);
             }
@@ -190,34 +161,16 @@ namespace Blash
         private void _drawChart()
         {
 
-            if (m_Init)
-            {
-                return;
-            }
+            if (_loading || cboPeriods.SelectedIndex < 0 || cboChartStyles.SelectedIndex < 0 || m_Dates is null || m_Dates.Length == 0) return;
 
-            if (cboPeriods.SelectedIndex < 0 | cboChartStyles.SelectedIndex < 0)
-            {
-                return;
-            }
-
-            if (m_Dates is null || m_Dates.Length <= 0)
-            {
-                return;
-            }
-
-            int NumDays;
-            DateTime BegDate;
-            DateTime EndDate;
-            NumDays = _NumDays();
-            if (NumDays < 0)
-            {
-                NumDays = -NumDays;
-            }
+            int NumDays = Math.Abs(_NumDays());
 
             if (NumDays > m_Dates.Length)
             {
                 NumDays = m_Dates.Length;
             }
+
+            DateTime BegDate, EndDate;
             if (NumDays == 0)
             {
                 BegDate = m_Calendar.GetMinDayAfter(DateTime.Now.Date);
@@ -263,14 +216,7 @@ namespace Blash
             xscStock.SetQuoteStyle(_QuoteStyle);
 
             xscStock.ChartUnit = Freq;
-            if (MBlash.IsIntradayTimeFrame(Freq))
-            {
-                xscStock.ChartMode = TimeMode.Intraday;
-            }
-            else
-            {
-                xscStock.ChartMode = TimeMode.Day;
-            }
+            xscStock.ChartMode = Freq.IsIntraday() ? TimeMode.Intraday : TimeMode.Day;
 
 
             _setChartQuotes(Freq, BegDate, EndDate);
@@ -334,11 +280,7 @@ namespace Blash
             }
 
 
-            catch (Exception ex)
-            {
-                return null;
-
-            }
+            catch { return null; }
         }
 
         private void _setVWap(float wap)
@@ -381,40 +323,22 @@ namespace Blash
 
         private void _processTickQuotes(Blash.TickQuotes tq)
         {
-            if (InvokeRequired)
-            {
-                Invoke(new _TickInvoker(_setTickQuotes), new object[] { tq });
-            }
-            else
-            {
-                _setTickQuotes(tq);
-            }
+            if (InvokeRequired) Invoke(() => _setTickQuotes(tq));
+            else                _setTickQuotes(tq);
         }
 
         private void _processSnapshotQuotes(Blash.SessionRequest request)
         {
-            var col = (Dictionary<string, object>)request.Result;
-            QuoteSeries quotes = col.ContainsKey("Quotes") ? (QuoteSeries)col["Quotes"] : null;
-            if (InvokeRequired)
-            {
-                Invoke(new _SnapshotInvoker(_setSnapshotQuotes), new object[] { quotes });
-            }
-            else
-            {
-                _setSnapshotQuotes(quotes);
-            }
+            var col    = (Dictionary<string, object>)request.Result;
+            var quotes = col.ContainsKey("Quotes") ? (QuoteSeries)col["Quotes"] : null;
+            if (InvokeRequired) Invoke(() => _setSnapshotQuotes(quotes));
+            else                _setSnapshotQuotes(quotes);
         }
 
         private void _processCacheQuotes(string symbol, bool intraday)
         {
-            if (InvokeRequired)
-            {
-                Invoke(new _DrawChartInvoker(_drawChart));
-            }
-            else
-            {
-                _drawChart();
-            }
+            if (InvokeRequired) Invoke(_drawChart);
+            else                _drawChart();
         }
 
         private void _setCacheQuotes(TimeFrameValue Freq, DateTime BegDate)
@@ -426,15 +350,10 @@ namespace Blash
 
             var MinDate = m_Security.Market.Calendar.MaxHistoryDate();
 
-            if (MBlash.IsIntradayTimeFrame(Freq))
+            if (Freq.IsIntraday())
             {
-                if (Freq == TimeFrame.Min5 || Freq == TimeFrame.Min2 || Freq == TimeFrame.Min1)
-                {
-                }
-                else
-                {
+                if (Freq != TimeFrame.Min5 && Freq != TimeFrame.Min2 && Freq != TimeFrame.Min1)
                     Freq = TimeFrame.Min5;
-                }
                 MinDate = m_Security.Market.Calendar.GetMaxDayBefore(MinDate, 10U);
             }
             else
@@ -902,7 +821,7 @@ namespace Blash
         {
             if ((bool)((dynamic)sender).Checked)
             {
-                m_Init = true;
+                _loading = true;
                 xscStock.PriceLabeling = LevelLabel.Bands;
                 _setupFrequency();
                 if (_optDayOpt_0.Checked)
@@ -911,7 +830,7 @@ namespace Blash
                     fraIntra.Visible = false;
                 }
                 _setupDateArray();
-                m_Init = false;
+                _loading = false;
                 _drawChart();
             }
         }
@@ -920,7 +839,7 @@ namespace Blash
         {
             if ((bool)((dynamic)sender).Checked)
             {
-                m_Init = true;
+                _loading = true;
                 xscStock.PriceLabeling = LevelLabel.PriceLevels;
                 _setupFrequency();
                 if (_optDayOpt_1.Checked)
@@ -929,16 +848,8 @@ namespace Blash
                     fraDaily.Visible = false;
                 }
                 _setupDateArray();
-                m_Init = false;
-                if (m_Security.Market.ID == 0 && m_Security.IndustryID >= (int)MBlash.INTRADAY_INDUSTRY)
-                {
-                    // tmrUpdate.Enabled = Calendar.IsRegularTradingHour() AndAlso (Not ActiveStreamer.Streaming)
-                    tmrUpdate.Enabled = false;
-                }
-                else
-                {
-                    tmrUpdate.Enabled = false;
-                }
+                _loading = false;
+                tmrUpdate.Enabled = false;
                 _drawChart();
             }
         }
@@ -961,22 +872,16 @@ namespace Blash
             }
         }
 
-        public void OpenChart(string Stock, TimeFrame Freq)
+        public void OpenChart(string Stock, TimeFrameValue Freq)
         {
-            m_Init = true;
-            if (MBlash.IsIntradayTimeFrame(Freq))
-            {
-                _optDayOpt_1.Checked = true;
-            }
-            else
-            {
-                _optDayOpt_0.Checked = true;
-            }
+            _loading = true;
+            if (Freq.IsIntraday()) _optDayOpt_1.Checked = true;
+            else                   _optDayOpt_0.Checked = true;
             cboPeriods.SelectedIndex = MTools.FindListIndex(cboPeriods, Freq);
             cboChartStyles.SelectedIndex = MTools.FindListIndex(cboChartStyles, QuoteStyle.Bar);
             _initSecurityInfo(Stock);
             _setupDateArray();
-            m_Init = false;
+            _loading = false;
 
             chkDPL.Enabled = m_Calendar.IsTradingHour;
             chkDVWap.Enabled = m_Calendar.IsTradingHour;
@@ -984,10 +889,6 @@ namespace Blash
             m_PriceLevels = MBlash.GetStockPriceLevels(m_Security.Symbol, m_Percent);
 
             _drawChart();
-        }
-
-        ~FChart()
-        {
         }
 
         private void cmdInfo_MouseDown(object sender, MouseEventArgs e)

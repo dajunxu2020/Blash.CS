@@ -155,6 +155,7 @@ namespace Blash
             return retVal;
         }
 
+#if false
         public static object GetItemValue(object value, object defaultValue)
         {
             if (value is DBNull || value is null) return defaultValue;
@@ -168,7 +169,7 @@ namespace Blash
             catch { return defaultValue; }
         }
 
-#if false
+
         public static void OpenTextWindow(string text)
         {
             const string TextPath = @"c:\temp\dump.txt";
@@ -181,8 +182,12 @@ namespace Blash
             var cmd = new OleDbCommand(cmdText, cnn);
             return cmd.ExecuteReader();
         }
-#endif
+         
 
+        public static float ParseNum(object numObj, float defVal = 0f) =>
+            float.TryParse(numObj?.ToString(), out float result) ? result : defVal;
+
+#endif 
         public static void DisposeDbObject(object connectObject)
         {
             if (connectObject is OleDbCommand oleCmd)
@@ -202,9 +207,6 @@ namespace Blash
                 da.Dispose();
             }
         }
-
-        public static float ParseNum(object numObj, float defVal = 0f) =>
-            float.TryParse(numObj?.ToString(), out float result) ? result : defVal;
 
         private class ControlCompare : IComparer<Control>
         {

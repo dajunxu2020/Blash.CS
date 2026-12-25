@@ -190,7 +190,7 @@ namespace Blash
         {
             MBlash.g_DataJetDb.UseRawData = UseRawData;
             var sec      = SecurityCache.Security(Symbol);
-            bool intraDay = MBlash.IsIntradayTimeFrame(Freq);
+            bool intraDay = Freq.IsIntraday();
 
             QuoteSeries quotes = UseRawData ? default : sec.GetCacheQuotes(Freq, BegDate, EndDate);
             if (quotes is null)
@@ -212,7 +212,7 @@ namespace Blash
 
         public static QuoteSeries LoadQuotes(string Symbol, TimeFrameValue Freq, DateTime BegTime, DateTime EndTime, bool LiveMode, bool UseRawData)
         {
-            bool Intraday = MBlash.IsIntradayTimeFrame(Freq);
+            bool Intraday = Freq.IsIntraday();
             var sec       = SecurityCache.Security(Symbol);
             var cal       = sec.Market.Calendar;
 

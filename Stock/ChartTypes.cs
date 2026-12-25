@@ -98,4 +98,16 @@ namespace  Stock
 
     #endregion
 
+    public static class TimeFrameValueExtensions
+    {
+        public static bool IsIntraday(this TimeFrameValue tfv) =>
+            ((TimeFrame)tfv) switch
+            {
+                TimeFrame.Day or TimeFrame.Week or TimeFrame.Month or TimeFrame.Quarter => false,
+                TimeFrame.Nil => throw new Exception("Invalid TimeFrame"),
+                _ when (int)tfv > 0 => false,
+                _ => true
+            };
+    }
+
 }

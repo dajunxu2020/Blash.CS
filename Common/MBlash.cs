@@ -266,6 +266,7 @@ namespace Blash
             return retVal;
         }
 
+#if obsolete
         public static bool IsIntradayTimeFrame(TimeFrame freq) =>
             freq switch
             {
@@ -274,6 +275,7 @@ namespace Blash
                 _ when (int)freq > 0 => false,
                 _ => true
             };
+#endif
 
         public static string GetTrackSQL(short trackType) =>
             trackType == TRACK_ALL
@@ -338,7 +340,6 @@ namespace Blash
             return sql;
         }
 
-        public static void SetupQTPorts(ComboBox cboQTPorts) { }
 
         public static void SetupTrackTypes(ComboBox cboTrackType)
         {
@@ -758,6 +759,10 @@ namespace Blash
             g_Config.SetString("System", "DbSig", dbDate.ToString("MM/dd/yyyy HH:mm:ss"));
         }
 
+
+        public static void SetupQTPorts(ComboBox cboQTPorts) { }
+
+#if obsolete
         public static void UpdatePQKeys(string authKey, string cacheKey, string keyTimestamp)
         {
             bool updateRequired = true;
@@ -771,6 +776,7 @@ namespace Blash
                 g_Config.SetString("Data", "PQKeyTimestamp", keyTimestamp);
             }
         }
+#endif
 
         public static float CalcPerform(float price, float basis, int shares, float realizedTotal, float realizedPnl, float dividend = 0f, float fees = 0f)
         {
